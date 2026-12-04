@@ -1245,3 +1245,7 @@ section,
 .contact .info-item a {
   color: inherit;
 }
+
+.hero img.hero-photo {
+  object-position: 75% center;
+}
