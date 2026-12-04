@@ -1206,3 +1206,42 @@ section,
 .starter-section {
   /* Add your styles here */
 }
+/*--------------------------------------------------------------
+# Custom: skill tags & project cards
+--------------------------------------------------------------*/
+.skill-groups h4 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-tags span {
+  background: var(--surface-color);
+  border: 1px solid color-mix(in srgb, var(--accent-color), transparent 70%);
+  color: var(--heading-color);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 14px;
+}
+
+.services .service-item .project-tech {
+  font-size: 13px;
+  color: var(--accent-color);
+  margin: 8px 0 4px;
+}
+
+.services .service-item .project-links {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.contact .info-item a {
+  color: inherit;
+}
