@@ -417,42 +417,86 @@
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
         <h2>Contact</h2>
-        <p>I'm open to internships, graduate roles and collaborations. The quickest way to reach me is by email or LinkedIn.</p>
+        <p>I'm open to internships, graduate roles and collaborations. Send me a message and I'll get back to you.</p>
       </div><!-- End Section Title -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
 
-        <div class="row gy-4 justify-content-center">
+        <div class="row gy-4">
 
-          <div class="col-lg-4 col-md-6">
-            <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="200">
-              <i class="bi bi-envelope flex-shrink-0"></i>
-              <div>
-                <h3>Email</h3>
-                <p><a href="mailto:shyam9502772622@gmail.com">shyam9502772622@gmail.com</a></p>
-              </div>
-            </div>
-          </div><!-- End Info Item -->
+          <div class="col-lg-5">
+            <div class="info-wrap">
+              <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="200">
+                <i class="bi bi-envelope flex-shrink-0"></i>
+                <div>
+                  <h3>Email</h3>
+                  <p><a href="mailto:shyam9502772622@gmail.com">shyam9502772622@gmail.com</a></p>
+                </div>
+              </div><!-- End Info Item -->
 
-          <div class="col-lg-4 col-md-6">
-            <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="300">
-              <i class="bi bi-linkedin flex-shrink-0"></i>
-              <div>
-                <h3>LinkedIn</h3>
-                <p><a href="https://www.linkedin.com/in/gunturi-shyam-659855205/" target="_blank" rel="noopener">gunturi-shyam</a></p>
-              </div>
-            </div>
-          </div><!-- End Info Item -->
+              <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="300">
+                <i class="bi bi-linkedin flex-shrink-0"></i>
+                <div>
+                  <h3>LinkedIn</h3>
+                  <p><a href="https://www.linkedin.com/in/gunturi-shyam-659855205/" target="_blank" rel="noopener">gunturi-shyam</a></p>
+                </div>
+              </div><!-- End Info Item -->
 
-          <div class="col-lg-4 col-md-6">
-            <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="400">
-              <i class="bi bi-telephone flex-shrink-0"></i>
-              <div>
-                <h3>Phone</h3>
-                <p>+44 7810784745</p>
-              </div>
+              <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="400">
+                <i class="bi bi-telephone flex-shrink-0"></i>
+                <div>
+                  <h3>Phone</h3>
+                  <p>+44 7810784745</p>
+                </div>
+              </div><!-- End Info Item -->
+
+              <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="500">
+                <i class="bi bi-geo-alt flex-shrink-0"></i>
+                <div>
+                  <h3>Location</h3>
+                  <p>Middlesbrough, UK</p>
+                </div>
+              </div><!-- End Info Item -->
             </div>
-          </div><!-- End Info Item -->
+          </div>
+
+          <div class="col-lg-7">
+            <form id="contact-form" action="https://formsubmit.co/shyam9502772622@gmail.com" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
+              <!-- Spam trap: real visitors never fill this in -->
+              <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+              <div class="row gy-4">
+
+                <div class="col-md-6">
+                  <label for="name-field" class="pb-2">Your Name</label>
+                  <input type="text" name="name" id="name-field" class="form-control" required>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="email-field" class="pb-2">Your Email</label>
+                  <input type="email" class="form-control" name="email" id="email-field" required>
+                </div>
+
+                <div class="col-md-12">
+                  <label for="subject-field" class="pb-2">Subject</label>
+                  <input type="text" class="form-control" name="subject" id="subject-field" required>
+                </div>
+
+                <div class="col-md-12">
+                  <label for="message-field" class="pb-2">Message</label>
+                  <textarea class="form-control" name="message" rows="8" id="message-field" required></textarea>
+                </div>
+
+                <div class="col-md-12 text-center">
+                  <div class="loading">Sending...</div>
+                  <div class="error-message"></div>
+                  <div class="sent-message">Your message has been sent. Thank you!</div>
+
+                  <button type="submit">Send Message</button>
+                </div>
+
+              </div>
+            </form>
+          </div><!-- End Contact Form -->
 
         </div>
 
@@ -467,9 +511,6 @@
     <div class="container">
       <div class="copyright text-center ">
         <p>© 2026 <strong class="px-1 sitename">Shyam Gunturi</strong></p>
-      </div>
-      <div class="credits">
-        Template by <a href="https://bootstrapmade.com/" target="_blank" rel="noopener">BootstrapMade</a>
       </div>
     </div>
 
@@ -494,6 +535,7 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/contact.js"></script>
 
 </body>
 
