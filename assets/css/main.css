@@ -1246,6 +1246,34 @@ section,
   color: inherit;
 }
 
-.hero img.hero-photo {
-  object-position: 75% center;
+/* Light hero for the professional photo */
+.hero.hero-light {
+  --background-color: #f7f7f7;
+}
+
+.hero.hero-light img.hero-photo {
+  object-position: 80% center;
+}
+
+.hero.hero-light:before {
+  background: none;
+}
+
+.hero.hero-light h2,
+.hero.hero-light p {
+  color: #1d2733;
+}
+
+@media (max-width: 991px) {
+  .hero.hero-light:before {
+    background: rgba(247, 247, 247, 0.55);
+  }
+  .hero.hero-light .container {
+    align-self: flex-end;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin: 0 16px;
+    width: auto;
+  }
 }
