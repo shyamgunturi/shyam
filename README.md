@@ -46,4 +46,4 @@ npm test                 # filters, fuzzy search, validation, motion centroid, g
 python3 -m http.server   # then open http://localhost:8000
 ```
 
-To update the photo, replace `assets/photo.jpg` (portrait, about 3:4).
+To update the photo, replace `assets/photo.jpg` (portrait, 2:3).
