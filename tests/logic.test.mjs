@@ -51,3 +51,27 @@ test("motion capture: centroid of changed pixels", () => {
   assert.ok(Math.abs(m.energy - 6 / 48) < 1e-9);
   assert.deepEqual([...toGrey(new Uint8ClampedArray([255, 255, 255, 255, 0, 0, 0, 255]), new Uint8ClampedArray(2))], [255, 0]);
 });
+
+import { run } from "../src/terminal.js";
+import { pinchRatio, extendedFingers } from "../src/hands.js";
+test("terminal commands", () => {
+  assert.ok(run("help").out.length >= 8);
+  assert.deepEqual(run("open estimata").action, { type: "open", id: "estimata" });
+  assert.deepEqual(run("open dose").action, { type: "open", id: "dose" });
+  assert.match(run("open nothing").out[0], /No project/);
+  assert.equal(run("hire").action.type, "hire");
+  assert.match(run("rm -rf /").out[0], /command not found/);
+  assert.equal(run("clear").action.type, "clear");
+});
+
+test("hand gesture maths", () => {
+  // Synthetic hand: wrist at origin, middle-finger base 0.2 up; open hand has tips far out.
+  const lm = Array.from({ length: 21 }, () => ({ x: 0, y: 0 }));
+  lm[9] = { x: 0, y: -0.2 };
+  for (const [tip, pip] of [[8, 6], [12, 10], [16, 14], [20, 18]]) { lm[pip] = { x: 0.02 * tip, y: -0.25 }; lm[tip] = { x: 0.02 * tip, y: -0.4 }; }
+  lm[4] = { x: -0.15, y: -0.2 };
+  assert.equal(extendedFingers(lm), 4);
+  assert.ok(pinchRatio(lm) > 1);
+  lm[4] = { ...lm[8], x: lm[8].x + 0.01 };
+  assert.ok(pinchRatio(lm) < 0.2);
+});

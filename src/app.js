@@ -1,6 +1,9 @@
 import { FILTERS, PROFILE, PROJECTS, SKILLS, TIMELINE } from "./data.js";
 import { filterProjects, mailtoLink, searchCommands, validateContact } from "./logic.js";
 import { MotionCapture } from "./mocap.js";
+import { startAurora } from "./shader.js";
+import { BONES, createHandTracker, extendedFingers, pinchRatio } from "./hands.js";
+import { run as runTerm } from "./terminal.js";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -62,9 +65,19 @@ function openCase(id) {
       <ul>${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
       <div class="chips">${p.stack.map((s) => `<span>${esc(s)}</span>`).join("")}</div>
       <div class="case-actions"><a class="btn primary" href="${p.live}" target="_blank" rel="noopener">Open live ↗</a><a class="btn ghost" href="${p.repo}" target="_blank" rel="noopener">View code</a></div></div>`;
+  if (p.id === "lifeos") d.querySelector(".thumb").innerHTML = novaHTML();
   d.showModal();
 }
-$("grid").addEventListener("click", (e) => { const c = e.target.closest(".card"); if (c) openCase(c.dataset.id); });
+$("grid").addEventListener("click", (e) => {
+  const c = e.target.closest(".card"); if (!c) return;
+  if (!document.startViewTransition || reduce) { openCase(c.dataset.id); return; }
+  const t = c.querySelector(".thumb"); t.style.viewTransitionName = "case-thumb";
+  document.startViewTransition(() => {
+    t.style.viewTransitionName = "";
+    openCase(c.dataset.id);
+    const ct = document.querySelector("#case .thumb"); if (ct) ct.style.viewTransitionName = "case-thumb";
+  }).finished.finally(() => { const ct = document.querySelector("#case .thumb"); if (ct) ct.style.viewTransitionName = ""; });
+});
 $("case").addEventListener("click", (e) => { if (e.target.closest("[data-close]") || e.target === $("case")) $("case").close(); });
 
 /* ---------- reveal on scroll ---------- */
@@ -104,6 +117,7 @@ setInterval(() => { roleIdx = (roleIdx + 1) % PROFILE.roles.length; scrambleTo($
 
 /* ---------- particle field (follows pointer or motion capture) ---------- */
 const canvas = $("field"), ctx = canvas.getContext("2d");
+const hand = { lm: null, at: 0, pinched: false, lastShock: 0 };
 let W = 0, H = 0, DPR = Math.min(2, devicePixelRatio || 1), pts = [];
 const attractor = { x: -1e4, y: -1e4, strength: 0, source: "pointer" };
 function resize() {
@@ -140,11 +154,26 @@ function step() {
     ctx.strokeStyle = "rgba(74,222,128,0.8)"; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(ax, ay, 26 + Math.sin(performance.now() / 200) * 4, 0, Math.PI * 2); ctx.stroke();
   }
+  if (hand.lm && performance.now() - hand.at < 300) {
+    const P = (l) => [(1 - l.x) * W, l.y * H];
+    ctx.lineWidth = 2.5; ctx.strokeStyle = "rgba(158,197,255,0.85)"; ctx.shadowColor = "#3b6cff"; ctx.shadowBlur = 14;
+    ctx.beginPath(); for (const [a, b] of BONES) { const [x1, y1] = P(hand.lm[a]), [x2, y2] = P(hand.lm[b]); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); } ctx.stroke();
+    for (let i = 0; i < 21; i++) { const [x, y] = P(hand.lm[i]); ctx.fillStyle = i === 8 || i === 4 ? "#4ade80" : "#eef1f7"; ctx.beginPath(); ctx.arc(x, y, i === 8 ? 6 : 3.5, 0, Math.PI * 2); ctx.fill(); }
+    ctx.shadowBlur = 0;
+  }
   attractor.strength *= attractor.source === "camera" ? 0.97 : 0.995;
   requestAnimationFrame(step);
 }
 if (!reduce) requestAnimationFrame(step); else { step(); }
+function shockwave(x, y) {
+  for (const p of pts) { const dx = p.x - x, dy = p.y - y, d = Math.hypot(dx, dy) || 1; if (d < 320) { const f = (320 - d) / 320 * 9; p.vx += (dx / d) * f; p.vy += (dy / d) * f; } }
+  const r = canvas.getBoundingClientRect(), el = document.createElement("span");
+  el.className = "shock"; el.style.left = `${r.left + x}px`; el.style.top = `${r.top + y}px`;
+  document.body.append(el); setTimeout(() => el.remove(), 900);
+}
 const hero = document.querySelector(".hero");
+hero.addEventListener("dblclick", (e) => { const r = canvas.getBoundingClientRect(); shockwave(e.clientX - r.left, e.clientY - r.top); });
+startAurora($("aurora"), () => ({ x: attractor.x / Math.max(1, W), y: attractor.y / Math.max(1, H), e: Math.min(1.5, attractor.strength) }));
 hero.addEventListener("pointermove", (e) => {
   if (attractor.source === "camera") return;
   const r = canvas.getBoundingClientRect();
@@ -157,23 +186,56 @@ mocap.onMotion = ({ x, y, energy }) => {
   // Mirror x so moving your hand right moves the field right, like a mirror.
   attractor.source = "camera"; attractor.x = (1 - x) * W; attractor.y = y * H; attractor.strength = Math.min(1.6, 0.6 + energy * 8);
 };
+let tracker = null, handStream = null, handRaf = 0, mode = "off";
+async function startHands() {
+  $("mocap-label").textContent = "Loading AI hand-tracking model…";
+  tracker = tracker || await createHandTracker();
+  handStream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480, facingMode: "user" }, audio: false });
+  const v = $("cam"); v.srcObject = handStream; await v.play();
+  const loop = () => {
+    const lm = tracker.detect(v, performance.now());
+    if (lm) {
+      hand.lm = lm; hand.at = performance.now();
+      const tip = lm[8], pinch = pinchRatio(lm) < 0.35, open = extendedFingers(lm) === 4;
+      attractor.source = "camera"; attractor.x = (1 - tip.x) * W; attractor.y = tip.y * H; attractor.strength = open ? 2.4 : 1.2;
+      if (pinch && !hand.pinched && performance.now() - hand.lastShock > 500) { shockwave(attractor.x, attractor.y); hand.lastShock = performance.now(); }
+      hand.pinched = pinch;
+    }
+    handRaf = requestAnimationFrame(loop);
+  };
+  handRaf = requestAnimationFrame(loop);
+}
+function stopAll() {
+  cancelAnimationFrame(handRaf); handStream?.getTracks().forEach((t) => t.stop()); handStream = null; $("cam").srcObject = null;
+  mocap.stop(); hand.lm = null; attractor.source = "pointer"; mode = "off";
+}
 $("mocap").addEventListener("click", async () => {
-  const on = $("mocap").getAttribute("aria-pressed") === "true";
-  if (on) {
-    mocap.stop(); attractor.source = "pointer";
-    $("mocap").setAttribute("aria-pressed", "false"); $("mocap-label").textContent = "Wave to interact: motion capture";
-    $("mocap-note").textContent = "Camera off.";
+  if (mode !== "off") {
+    stopAll();
+    $("mocap").setAttribute("aria-pressed", "false"); $("mocap-label").textContent = "Turn on hand tracking";
+    $("mocap-note").textContent = "Camera off."; $("gestures").hidden = true;
     return;
   }
-  $("mocap-label").textContent = "Starting camera…";
   try {
-    await mocap.start();
-    $("mocap").setAttribute("aria-pressed", "true"); $("mocap-label").textContent = "Motion capture on: wave your hand";
-    $("mocap-note").textContent = "Tracking movement on this device. Click again to turn the camera off.";
+    await startHands(); mode = "hands";
+    $("mocap-label").textContent = "Hand tracking on"; $("gestures").hidden = false;
+    $("mocap-note").textContent = "MediaPipe hand landmarks (21 points), running on your device. Click again to turn the camera off.";
   } catch (err) {
-    $("mocap-label").textContent = "Wave to interact: motion capture";
-    $("mocap-note").textContent = err.name === "NotAllowedError" ? "Camera permission was declined, so the field follows your mouse instead." : "No camera found. The field follows your mouse or finger instead.";
+    if (err?.name === "NotAllowedError") { $("mocap-label").textContent = "Turn on hand tracking"; $("mocap-note").textContent = "Camera permission was declined, so the field follows your mouse instead."; return; }
+    // Model couldn't load (offline, blocked CDN, old browser): fall back to on-device motion detection.
+    try {
+      handStream?.getTracks().forEach((t) => t.stop());
+      $("mocap-label").textContent = "Starting motion capture…";
+      await mocap.start(); mode = "motion";
+      $("mocap-label").textContent = "Motion capture on: wave your hand";
+      $("mocap-note").textContent = "Lightweight motion tracking (the AI model couldn't load here). Click again to turn the camera off.";
+    } catch (e2) {
+      $("mocap-label").textContent = "Turn on hand tracking";
+      $("mocap-note").textContent = e2.name === "NotAllowedError" ? "Camera permission was declined, so the field follows your mouse instead." : "No camera found. The field follows your mouse or finger instead.";
+      return;
+    }
   }
+  $("mocap").setAttribute("aria-pressed", "true");
 });
 
 /* ---------- 3D tilt + glare ---------- */
@@ -301,9 +363,6 @@ function novaHTML() {
     <div class="wave">${Array.from({ length: 18 }, (_, i) => `<i style="--i:${i}"></i>`).join("")}</div></div>`;
 }
 document.querySelector('.card[data-id="lifeos"] .thumb').innerHTML = novaHTML();
-const _openCase = openCase;
-$("grid").addEventListener("click", (e) => { const c = e.target.closest('.card[data-id="lifeos"]'); if (c) setTimeout(() => { const t = document.querySelector("#case .thumb"); if (t) t.innerHTML = novaHTML(); }, 0); });
-void _openCase;
 
 /* ---------- recruiter view ---------- */
 $("open-hire").addEventListener("click", () => $("hire").showModal());
@@ -333,3 +392,28 @@ const ago = (iso) => { const m = (Date.now() - Date.parse(iso)) / 60000; return 
     $("gh-body").innerHTML = `<span class="gh-muted">GitHub is busy right now. See everything at <a href="${PROFILE.github}" target="_blank" rel="noopener">github.com/shyamgunturi</a>.</span>`;
   }
 })();
+
+/* ---------- terminal ---------- */
+const termOut = $("term-out"), termQ = $("term-q");
+const hist = []; let hi = 0;
+function print(lines, cls = "line") { for (const l of lines) { const d = document.createElement("div"); d.className = cls; d.textContent = l; termOut.append(d); } termOut.scrollTop = termOut.scrollHeight; }
+function exec(cmd) {
+  print([cmd], "cmd");
+  const r = runTerm(cmd);
+  print(r.out);
+  const a = r.action;
+  if (a?.type === "clear") termOut.innerHTML = "";
+  if (a?.type === "open") setTimeout(() => openCase(a.id), 300);
+  if (a?.type === "cv") location.href = "assets/cv/Shyam-Gunturi-CV-AI-Engineering.pdf";
+  if (a?.type === "hire") setTimeout(() => $("hire").showModal(), 500);
+}
+print(["Welcome to shyam.dev, the interactive edition.", 'Type "help" to see commands.', ""]);
+$("term-form").addEventListener("submit", (e) => { e.preventDefault(); const v = termQ.value; if (!v.trim()) return; hist.push(v); hi = hist.length; exec(v); termQ.value = ""; });
+termQ.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowUp" && hi > 0) { termQ.value = hist[--hi]; e.preventDefault(); }
+  if (e.key === "ArrowDown") { hi = Math.min(hist.length, hi + 1); termQ.value = hist[hi] ?? ""; e.preventDefault(); }
+});
+$("term-sugg").innerHTML = ["whoami", "projects", "open estimata", "skills", "hire"].map((c) => `<button type="button" data-c="${c}">${c}</button>`).join("");
+$("term-sugg").addEventListener("click", (e) => { const b = e.target.closest("[data-c]"); if (b) exec(b.dataset.c); });
+$("term").addEventListener("click", (e) => { if (!e.target.closest("button")) termQ.focus({ preventScroll: true }); });
+COMMANDS.push({ label: "Open terminal", hint: "command line", run: () => { $("terminal-sec").scrollIntoView(); termQ.focus(); } });

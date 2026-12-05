@@ -29,6 +29,7 @@
   <main id="top">
     <!-- HERO -->
     <section class="hero" aria-label="Introduction">
+      <canvas id="aurora" aria-hidden="true"></canvas>
       <canvas id="field" aria-hidden="true"></canvas>
       <div class="hero-inner">
         <div class="hero-copy">
@@ -41,9 +42,10 @@
           </div>
           <div class="mocap reveal">
             <button id="mocap" class="mocap-btn" data-magnetic aria-pressed="false">
-              <span class="dot"></span><span id="mocap-label">Wave to interact: motion capture</span>
+              <span class="dot"></span><span id="mocap-label">Turn on hand tracking</span>
             </button>
-            <p class="mocap-note" id="mocap-note">Uses your camera on this device only. Nothing is recorded or uploaded.</p>
+            <p class="mocap-note" id="mocap-note">AI hand tracking with your camera, running on this device only. Nothing is recorded or uploaded.</p>
+            <ul class="gestures" id="gestures" hidden><li><b>☝</b> point to steer</li><li><b>🤏</b> pinch for a shockwave</li><li><b>✋</b> open palm to gather</li></ul>
           </div>
         </div>
         <div class="portrait reveal" data-tilt>
@@ -91,6 +93,17 @@
         </div>
       </div>
       <div class="skills reveal" id="skills"></div>
+    </section>
+
+    <!-- TERMINAL -->
+    <section id="terminal-sec" class="section">
+      <div class="section-head reveal"><p class="eyebrow">Terminal</p><h2>Prefer the command line?</h2><p class="sub">Ask the site directly. Try <code>whoami</code>, <code>projects</code>, <code>open titanic</code> or <code>hire</code>.</p></div>
+      <div class="term reveal" id="term">
+        <div class="term-bar"><i></i><i></i><i></i><span>shyam@portfolio: ~</span></div>
+        <div class="term-out" id="term-out" role="log" aria-live="polite"></div>
+        <form class="term-in" id="term-form"><span class="prompt">❯</span><label for="term-q" class="sr-only">Command</label><input id="term-q" autocomplete="off" spellcheck="false" placeholder="type help"></form>
+        <div class="term-sugg" id="term-sugg"></div>
+      </div>
     </section>
 
     <!-- JOURNEY -->

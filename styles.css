@@ -229,3 +229,44 @@ dialog[open] { animation: pop .35s cubic-bezier(.2,.8,.2,1.1); }
 @keyframes fadeup { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (max-width: 900px) { .hire-btn { display: none; } .gh-body { grid-template-columns: 1fr; } .facts div { grid-template-columns: 1fr; gap: 2px; } }
 @media (prefers-reduced-motion: reduce) { .intro { display: none; } .split .ch, .words .w { opacity: 1; transform: none; filter: none; } }
+
+/* AURORA + GESTURES */
+#aurora { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .9; }
+.gestures { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 10px 0 0; }
+.gestures li { font-size: .78rem; border: 1px solid var(--line); background: rgba(17,21,31,.7); border-radius: 999px; padding: 4px 10px; color: var(--muted); }
+.gestures b { margin-right: 4px; }
+.shock { position: fixed; z-index: 45; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--ice); pointer-events: none; transform: translate(-50%, -50%); animation: shock .8s ease-out forwards; }
+@keyframes shock { to { width: 360px; height: 360px; opacity: 0; border-width: 1px; } }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* TERMINAL */
+.term { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: #05060a; box-shadow: 0 30px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(59,108,255,.08); font-family: var(--mono); font-size: .9rem; }
+.term-bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: var(--bg-2); border-bottom: 1px solid var(--line); }
+.term-bar i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; } .term-bar i:nth-child(2) { background: #febc2e; } .term-bar i:nth-child(3) { background: #28c840; }
+.term-bar span { margin-left: 10px; color: var(--muted); font-size: .78rem; }
+.term-out { padding: 16px 18px 4px; max-height: 340px; min-height: 200px; overflow-y: auto; white-space: pre-wrap; word-break: break-word; }
+.term-out .cmd { color: var(--ice); } .term-out .cmd::before { content: "❯ "; color: var(--ok); }
+.term-out .line { color: #c9d2e6; animation: fadeup .25s; }
+.term-in { display: flex; align-items: center; gap: 10px; padding: 6px 18px 14px; }
+.term-in .prompt { color: var(--ok); }
+.term-in input { flex: 1; background: none; border: 0; outline: none; color: var(--text); font: inherit; caret-color: var(--ice); }
+.term-sugg { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 18px 16px; }
+.term-sugg button { font: inherit; font-size: .75rem; background: var(--card); border: 1px solid var(--line); color: var(--muted); border-radius: 8px; padding: 3px 9px; cursor: pointer; }
+.term-sugg button:hover { color: var(--text); border-color: var(--blue); }
+code { font-family: var(--mono); background: var(--card); border: 1px solid var(--line); padding: 1px 6px; border-radius: 6px; font-size: .9em; color: var(--ice); }
+
+/* VIEW TRANSITIONS */
+::view-transition-group(case-thumb) { animation-duration: .5s; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
+
+/* SCROLL-DRIVEN ANIMATIONS (progressive enhancement) */
+@supports (animation-timeline: view()) {
+  .thumb img { animation: drift linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+  @keyframes drift { from { object-position: 50% 0%; scale: 1.08; } to { object-position: 50% 30%; scale: 1; } }
+  .stats div { animation: lift linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+  @keyframes lift { from { opacity: 0; transform: translateY(40px) scale(.96); } }
+  .marquee { animation: tiltin linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
+  @keyframes tiltin { from { transform: perspective(800px) rotateX(35deg); opacity: .3; } }
+}
+@media (prefers-reduced-motion: reduce) { #aurora { display: none; } .thumb img, .stats div, .marquee { animation: none !important; } }
+.gestures[hidden] { display: none; }
