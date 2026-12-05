@@ -1,542 +1,154 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Shyam Gunturi | Software Engineer &amp; AI/ML Developer</title>
-  <meta content="Shyam Gunturi, MSc Computer Science student at Teesside University building full-stack and AI-powered products. Open to 2027 software engineering and AI/ML internships and graduate roles in the UK." name="description">
-  <meta content="Shyam Gunturi, software engineer, AI, machine learning, full-stack developer, Next.js, React, Teesside University" name="keywords">
-
-  <!-- Favicons -->
-  <link href="assets/img/shyam-avatar.jpg" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-
-  <!-- Main CSS File -->
-  <link href="assets/css/main.css" rel="stylesheet">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shyam Gunturi · AI engineer &amp; full-stack developer</title>
+  <meta name="description" content="Shyam Gunturi: MSc Computer Science student at Teesside University building AI features, data products and accessible web apps. Projects, experience, CV and contact.">
+  <meta property="og:title" content="Shyam Gunturi · AI engineer & full-stack developer">
+  <meta property="og:description" content="Live, tested projects: LifeOS, Estimata, Titanic Survival Lab, Dose Atlas and more.">
+  <meta property="og:image" content="assets/shots/estimata.jpg">
+  <meta name="theme-color" content="#07080c">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%233b6cff'/><text x='50' y='70' font-size='60' text-anchor='middle' font-family='Arial' font-weight='900' fill='white'>S</text></svg>">
+  <link rel="stylesheet" href="styles.css">
 </head>
+<body>
+  <div class="intro" id="intro" aria-hidden="true"><div class="intro-name" id="intro-name">SHYAM GUNTURI</div><div class="intro-bar"><i></i></div></div>
+  <div class="progress" id="progress"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
 
-<body class="index-page">
-
-  <header id="header" class="header dark-background d-flex flex-column">
-    <i class="header-toggle d-xl-none bi bi-list"></i>
-
-    <div class="profile-img">
-      <img src="assets/img/shyam-avatar.jpg" alt="Shyam Gunturi" class="img-fluid rounded-circle">
-    </div>
-
-    <a href="index.html" class="logo d-flex align-items-center justify-content-center">
-      <h1 class="sitename">Shyam Gunturi</h1>
-    </a>
-
-    <div class="social-links text-center">
-      <a href="https://github.com/shyamgunturi" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
-      <a href="https://www.linkedin.com/in/gunturi-shyam-659855205/" target="_blank" rel="noopener" class="linkedin" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-      <a href="mailto:shyam9502772622@gmail.com" aria-label="Email"><i class="bi bi-envelope"></i></a>
-    </div>
-
-    <nav id="navmenu" class="navmenu">
-      <ul>
-        <li><a href="#hero" class="active"><i class="bi bi-house navicon"></i>Home</a></li>
-        <li><a href="#about"><i class="bi bi-person navicon"></i> About</a></li>
-        <li><a href="#skills"><i class="bi bi-cpu navicon"></i> Skills</a></li>
-        <li><a href="#resume"><i class="bi bi-file-earmark-text navicon"></i> Resume</a></li>
-        <li><a href="#projects"><i class="bi bi-code-slash navicon"></i> Projects</a></li>
-        <li><a href="#portfolio"><i class="bi bi-images navicon"></i> Design Work</a></li>
-        <li><a href="#contact"><i class="bi bi-envelope navicon"></i> Contact</a></li>
-      </ul>
+  <header class="nav" id="nav">
+    <a href="#top" class="brand" data-magnetic><span>S</span>Shyam Gunturi</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a><a href="#about">About</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
     </nav>
-
+    <button class="hire-btn" id="open-hire" data-magnetic>Hiring? 30-sec view</button>
+    <button class="kbd-btn" id="open-palette" aria-label="Open command palette" data-magnetic><kbd>Ctrl</kbd><kbd>K</kbd></button>
   </header>
 
-  <main class="main">
-
-    <!-- Hero Section -->
-    <section id="hero" class="hero section hero-light">
-
-      <img src="assets/img/shyam-hero-professional.jpg" alt="" data-aos="fade-in" class="hero-photo">
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-        <h2>Shyam Gunturi</h2>
-        <p>I'm <span class="typed" data-typed-items="a Software Engineer, an AI/ML Developer, a Full-Stack Developer, a Product Builder">a Software Engineer</span></p>
-      </div>
-
-    </section><!-- /Hero Section -->
-
-    <!-- About Section -->
-    <section id="about" class="about section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>About</h2>
-        <p>MSc Computer Science (Advanced Practice) student at Teesside University, building full-stack and AI-powered products. Open to 2027 software engineering and AI/ML internships and graduate roles in the UK.</p>
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row gy-4 justify-content-center">
-          <div class="col-lg-4">
-            <img src="assets/img/shyam-professional.jpg" class="img-fluid" alt="Shyam Gunturi">
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" aria-label="Introduction">
+      <canvas id="field" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow reveal"><span class="pulse"></span>Open to graduate &amp; internship roles · UK</p>
+          <h1><span class="split" id="hello">Hi, I’m Shyam.</span><span class="scramble" id="role">AI engineer</span></h1>
+          <p class="lead reveal" id="summary"></p>
+          <div class="cta reveal">
+            <a href="#work" class="btn primary" data-magnetic>See my work</a>
+            <a href="assets/cv/Shyam-Gunturi-CV-AI-Engineering.pdf" class="btn ghost" data-magnetic download>Download CV</a>
           </div>
-          <div class="col-lg-8 content">
-            <h2>Software Engineer &amp; AI/ML Developer</h2>
-            <p class="fst-italic py-3">
-              I build products end to end: from the interface and database to AI features that people actually use.
-            </p>
-            <div class="row">
-              <div class="col-lg-6">
-                <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Location:</strong> <span>Middlesbrough, UK</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Phone:</strong> <span>+44 7810784745</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>GitHub:</strong> <span><a href="https://github.com/shyamgunturi" target="_blank" rel="noopener">shyamgunturi</a></span></li>
-                </ul>
-              </div>
-              <div class="col-lg-6">
-                <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Degree:</strong> <span>MSc Computer Science with Advanced Practice</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Email:</strong> <span>shyam9502772622@gmail.com</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Open to:</strong> <span>2027 internships &amp; graduate roles</span></li>
-                </ul>
-              </div>
-            </div>
-            <p class="py-3">
-              I'm currently building <a href="https://lifeos-omega-sable.vercel.app" target="_blank" rel="noopener"><strong>LifeOS</strong></a>, an AI-powered productivity app with Nova, a Google Gemini voice assistant, using Next.js, React, TypeScript and Supabase. On my MSc I led backend integration for Community Connect, a five-person team project, and I serve as Computer Science Course Representative. My background combines a BSc in Computer Science, data analysis experience and UI/UX training, so I care about both how software works and how it feels to use.
-            </p>
+          <div class="mocap reveal">
+            <button id="mocap" class="mocap-btn" data-magnetic aria-pressed="false">
+              <span class="dot"></span><span id="mocap-label">Wave to interact: motion capture</span>
+            </button>
+            <p class="mocap-note" id="mocap-note">Uses your camera on this device only. Nothing is recorded or uploaded.</p>
           </div>
         </div>
-
-      </div>
-
-    </section><!-- /About Section -->
-
-    <!-- Skills Section -->
-    <section id="skills" class="skills section light-background">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Skills</h2>
-        <p>The languages, frameworks and tools I use in my projects.</p>
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-        <div class="row gy-4 skill-groups">
-          <div class="col-lg-6">
-            <h4>Languages</h4>
-            <div class="skill-tags"><span>Python</span><span>TypeScript</span><span>JavaScript</span><span>Java</span><span>SQL</span><span>HTML/CSS</span></div>
-          </div>
-          <div class="col-lg-6">
-            <h4>Frameworks</h4>
-            <div class="skill-tags"><span>React</span><span>Next.js</span><span>Node.js</span><span>Express</span><span>Tailwind CSS</span><span>Bootstrap</span></div>
-          </div>
-          <div class="col-lg-6">
-            <h4>Data &amp; AI</h4>
-            <div class="skill-tags"><span>Google Gemini API</span><span>Machine learning</span><span>Reinforcement learning (Q-learning)</span><span>Data analysis</span><span>Pandas</span></div>
-          </div>
-          <div class="col-lg-6">
-            <h4>Databases, cloud &amp; tools</h4>
-            <div class="skill-tags"><span>PostgreSQL</span><span>Supabase</span><span>SQLite</span><span>Vercel</span><span>Render</span><span>Git &amp; GitHub</span><span>Figma</span></div>
-          </div>
+        <div class="portrait reveal" data-tilt>
+          <div class="ring"></div>
+          <img src="assets/photo.jpg" alt="Portrait of Shyam Gunturi" width="299" height="407">
+          <div class="badge b1">MSc CS · Teesside</div>
+          <div class="badge b2">Python · TypeScript</div>
+          <div class="badge b3">Shipping since 2022</div>
         </div>
       </div>
+      <video id="cam" playsinline muted hidden></video>
+      <canvas id="cam-preview" class="cam-preview" width="160" height="120" hidden aria-label="Motion capture preview"></canvas>
+      <a href="#work" class="scroll-hint" aria-label="Scroll to work"><span></span></a>
+    </section>
 
-    </section><!-- /Skills Section -->
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
 
-    <!-- Resume Section -->
-    <section id="resume" class="resume section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Resume</h2>
-      </div><!-- End Section Title -->
-
-      <div class="container">
-
-        <div class="row">
-
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-            <h3 class="resume-title">Summary</h3>
-
-            <div class="resume-item pb-0">
-              <h4>Shyam Gunturi</h4>
-              <p><em>MSc Computer Science student focused on software engineering, AI/ML and generative AI. I build and deploy full-stack applications and enjoy turning ideas into working products.</em></p>
-              <ul>
-                <li>Middlesbrough, UK</li>
-                <li>+44 7810784745</li>
-                <li>shyam9502772622@gmail.com</li>
-              </ul>
-            </div><!-- End Resume Item -->
-
-            <h3 class="resume-title">Education</h3>
-            <div class="resume-item">
-              <h4>MSc Computer Science with Advanced Practice</h4>
-              <h5>Sept 2025 - Sept 2027</h5>
-              <p><em>Teesside University, Middlesbrough, UK</em></p>
-              <p>Modules include software development, object-oriented programming, AI, big data, business intelligence and mobile application development. Computer Science Course Representative.</p>
-            </div><!-- End Resume Item -->
-
-            <div class="resume-item">
-              <h4>BSc Computer Science</h4>
-              <h5>2019 - 2022</h5>
-              <p><em>Dr. B. R. Ambedkar College, Hyderabad, India</em></p>
-              <p>CGPA 7.89/10. Led the team for the final-year project, an online shopping website.</p>
-            </div><!-- End Resume Item -->
-          </div>
-
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
-            <h3 class="resume-title">Experience</h3>
-            <div class="resume-item">
-              <h4>Data Analyst</h4>
-              <h5>Oct 2022 - Dec 2022</h5>
-              <p><em>SportsPlus Software Technologies, Hyderabad, India</em></p>
-              <ul>
-                <li>Researched and compiled data on sports organisations at US colleges and universities, county by county, for the PlusMe sports booking app.</li>
-                <li>Analysed, verified and uploaded new records to keep the platform's organisation data accurate.</li>
-              </ul>
-            </div><!-- End Resume Item -->
-
-            <div class="resume-item">
-              <h4>Computer Science Course Representative</h4>
-              <h5>Teesside University</h5>
-              <p>Represent students on the MSc Computer Science course and pass their feedback to staff.</p>
-            </div><!-- End Resume Item -->
-
-            <h3 class="resume-title">Certifications</h3>
-            <div class="resume-item">
-              <h4>UI/UX Development</h4>
-              <h5>Feb 2024 - Aug 2024</h5>
-              <p><em>Tech Mahindra Smart Academy, Hyderabad, India</em></p>
-              <p>Six-month course covering user research, wireframing, prototyping in Figma and Adobe XD, and responsive front-end development with HTML, CSS, JavaScript and Bootstrap.</p>
-            </div><!-- End Resume Item -->
-
-            <div class="resume-item">
-              <h4>Cloud Computing</h4>
-              <p><em>Verizon</em></p>
-            </div><!-- End Resume Item -->
-          </div>
-
-        </div>
-
+    <!-- WORK -->
+    <section id="work" class="section">
+      <div class="section-head reveal">
+        <p class="eyebrow">Selected work</p>
+        <h2>Live, tested, and honest about the numbers.</h2>
+        <p class="sub">Every project below is deployed and open source. Click one for the details.</p>
       </div>
-
-    </section><!-- /Resume Section -->
-
-    <!-- Projects Section -->
-    <section id="projects" class="services section light-background">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Projects</h2>
-        <p>Software and AI projects I've built. More on <a href="https://github.com/shyamgunturi" target="_blank" rel="noopener">GitHub</a>.</p>
-      </div><!-- End Section Title -->
-
-      <div class="container">
-
-        <div class="row gy-4">
-
-          <div class="col-lg-6 service-item d-flex" data-aos="fade-up" data-aos-delay="100">
-            <div class="icon flex-shrink-0"><i class="bi bi-stars"></i></div>
-            <div>
-              <h4 class="title">LifeOS</h4>
-              <p class="description">AI-powered productivity app for tasks, calendar, finances, goals, documents and job tracking, with Nova, a Google Gemini voice assistant that confirms before saving. Installable and accessible (WCAG AA contrast).</p>
-              <p class="project-tech">Next.js · React · TypeScript · Tailwind CSS · Supabase · Gemini API</p>
-              <p class="project-links"><a href="https://lifeos-omega-sable.vercel.app" target="_blank" rel="noopener">Live demo</a> · <a href="https://github.com/shyamgunturi/lifeos" target="_blank" rel="noopener">Code</a></p>
-            </div>
-          </div><!-- End Project Item -->
-
-          <div class="col-lg-6 service-item d-flex" data-aos="fade-up" data-aos-delay="200">
-            <div class="icon flex-shrink-0"><i class="bi bi-geo-alt"></i></div>
-            <div>
-              <h4 class="title">Community Connect</h4>
-              <p class="description">Location-based community events platform for participants and organisers, with event analytics, ticket pricing and countdowns. Built by a team of five; I led backend integration.</p>
-              <p class="project-tech">Node.js · Express · SQLite · Render</p>
-              <p class="project-links"><a href="https://github.com/shyamgunturi/community-connect" target="_blank" rel="noopener">Code</a></p>
-            </div>
-          </div><!-- End Project Item -->
-
-          <div class="col-lg-6 service-item d-flex" data-aos="fade-up" data-aos-delay="300">
-            <div class="icon flex-shrink-0"><i class="bi bi-controller"></i></div>
-            <div>
-              <h4 class="title">AI Dungeon Fighter</h4>
-              <p class="description">Game agent that learns to fight through reinforcement learning, using tabular Q-learning.</p>
-              <p class="project-tech">Python · Reinforcement learning</p>
-            </div>
-          </div><!-- End Project Item -->
-
-          <div class="col-lg-6 service-item d-flex" data-aos="fade-up" data-aos-delay="400">
-            <div class="icon flex-shrink-0"><i class="bi bi-house-door"></i></div>
-            <div>
-              <h4 class="title">House Price Prediction</h4>
-              <p class="description">Machine learning model that predicts house prices from property features.</p>
-              <p class="project-tech">Python · Machine learning</p>
-              <p class="project-links"><a href="https://github.com/shyamgunturi/House-Price-Prediction" target="_blank" rel="noopener">Code</a></p>
-            </div>
-          </div><!-- End Project Item -->
-
-          <div class="col-lg-6 service-item d-flex" data-aos="fade-up" data-aos-delay="500">
-            <div class="icon flex-shrink-0"><i class="bi bi-bar-chart"></i></div>
-            <div>
-              <h4 class="title">Titanic EDA</h4>
-              <p class="description">Exploratory data analysis of the Titanic dataset, looking at which factors affected survival.</p>
-              <p class="project-tech">Python · Data analysis</p>
-              <p class="project-links"><a href="https://github.com/shyamgunturi/Exploratory-Data-Analysis-EDA-on-Titanic-Dataset" target="_blank" rel="noopener">Code</a></p>
-            </div>
-          </div><!-- End Project Item -->
-
-          <div class="col-lg-6 service-item d-flex" data-aos="fade-up" data-aos-delay="600">
-            <div class="icon flex-shrink-0"><i class="bi bi-cart"></i></div>
-            <div>
-              <h4 class="title">Online Shopping Website</h4>
-              <p class="description">BSc final-year project, an e-commerce website. I led the team.</p>
-              <p class="project-tech">JavaScript · HTML · CSS</p>
-              <p class="project-links"><a href="https://github.com/shyamgunturi/e-commerce-web" target="_blank" rel="noopener">Code</a></p>
-            </div>
-          </div><!-- End Project Item -->
-
-        </div>
-
+      <div class="filters reveal" id="filters" role="tablist" aria-label="Filter projects"></div>
+      <div class="grid" id="grid"></div>
+      <div class="gh reveal" id="gh" aria-live="polite">
+        <div class="gh-head"><span class="pulse"></span> Live from GitHub <a href="https://github.com/shyamgunturi" target="_blank" rel="noopener">@shyamgunturi ↗</a></div>
+        <div class="gh-body" id="gh-body"><span class="gh-muted">Loading recent activity…</span></div>
       </div>
+    </section>
 
-    </section><!-- /Projects Section -->
-
-    <!-- Portfolio Section -->
-    <section id="portfolio" class="portfolio section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Design Work</h2>
-        <p>Websites and logos from my UI/UX training and freelance work.</p>
-      </div><!-- End Section Title -->
-
-      <div class="container">
-
-        <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
-
-          <ul class="portfolio-filters isotope-filters" data-aos="fade-up" data-aos-delay="100">
-            <li data-filter="*" class="filter-active">All</li>
-            <li data-filter=".filter-app">Websites</li>
-            <li data-filter=".filter-product">Logos</li>
-          </ul><!-- End Portfolio Filters -->
-
-          <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/app-1.png" class="img-fluid" alt="Music institute website">
-                <div class="portfolio-info">
-                  <h4>Music Institute Website</h4>
-                  <p>Freelance website design and build for a music institute.</p>
-                  <a href="assets/img/app-1.png" title="Music Institute Website" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                </div>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/portfolio/jewellery web.png" class="img-fluid" alt="Jewellery website">
-                <div class="portfolio-info">
-                  <h4>Jewellery Website</h4>
-                  <p>Demo storefront website for a jewellery brand.</p>
-                  <a href="assets/img/portfolio/jewellery web.png" title="Jewellery Website" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="https://github.com/shyamgunturi/jewellery-web" target="_blank" rel="noopener" title="Code" class="details-link"><i class="bi bi-github"></i></a>
-                </div>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/restaurent.png" class="img-fluid" alt="Restaurant website">
-                <div class="portfolio-info">
-                  <h4>Restaurant Website</h4>
-                  <p>Responsive website for a restaurant.</p>
-                  <a href="assets/img/restaurent.png" title="Restaurant Website" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="https://github.com/shyamgunturi/restaurant-webs" target="_blank" rel="noopener" title="Code" class="details-link"><i class="bi bi-github"></i></a>
-                </div>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/tech card.png" class="img-fluid" alt="Tech Constructions logo">
-                <div class="portfolio-info">
-                  <h4>Tech Constructions Logo</h4>
-                  <p>Logo design for a construction company.</p>
-                  <a href="assets/img/tech card.png" title="Tech Constructions Logo" data-gallery="portfolio-gallery-product" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="https://drive.google.com/file/d/13rcht76THtJTn64hOy6lcZZor0-NoeOT/view?usp=drive_link" target="_blank" rel="noopener" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                </div>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/SHYAM LOGO.png" class="img-fluid" alt="Parrot Communications logo">
-                <div class="portfolio-info">
-                  <h4>Parrot Communications Logo</h4>
-                  <p>Logo design for a telecommunications company.</p>
-                  <a href="assets/img/SHYAM LOGO.png" title="Parrot Communications Logo" data-gallery="portfolio-gallery-product" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="https://drive.google.com/file/d/11JINsw8E6ECHq_GyvhfjADFeY6UCDg7a/view?usp=drive_link" target="_blank" rel="noopener" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                </div>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/next ed.png" class="img-fluid" alt="Online education platform logo">
-                <div class="portfolio-info">
-                  <h4>Online Education Logo</h4>
-                  <p>Logo design for an online education platform.</p>
-                  <a href="assets/img/next ed.png" title="Online Education Logo" data-gallery="portfolio-gallery-product" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="https://drive.google.com/file/d/1dN0B4IqF0OIc3I0Pn1kQx3VuQHejnppm/view?usp=drive_link" target="_blank" rel="noopener" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                </div>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-          </div><!-- End Portfolio Container -->
-
+    <!-- ABOUT -->
+    <section id="about" class="section about">
+      <div class="reveal">
+        <p class="eyebrow">About</p>
+        <h2>I like products that work, and numbers you can trust.</h2>
+        <p>I’m doing an MSc in Computer Science with Advanced Practice at Teesside University, where I was elected Course Representative. I came to software through a BSc in Computer Science and UI/UX training, and I now spend most of my time building AI features on real data.</p>
+        <p>My rule for every project: if a number is on the screen, a test checks it.</p>
+        <div class="stats">
+          <div><b data-count="11">0</b><span>live projects</span></div>
+          <div><b data-count="0.85" data-dec="2">0</b><span>R² on Estimata’s test set</span></div>
+          <div><b data-count="217">0</b><span>countries in Dose Atlas</span></div>
         </div>
-
       </div>
+      <div class="skills reveal" id="skills"></div>
+    </section>
 
-    </section><!-- /Portfolio Section -->
+    <!-- JOURNEY -->
+    <section id="journey" class="section">
+      <div class="section-head reveal"><p class="eyebrow">Journey</p><h2>Where I’ve been</h2></div>
+      <ol class="timeline" id="timeline"><span class="line" id="tl-line"></span></ol>
+    </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact section light-background">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Contact</h2>
-        <p>I'm open to internships, graduate roles and collaborations. Send me a message and I'll get back to you.</p>
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row gy-4">
-
-          <div class="col-lg-5">
-            <div class="info-wrap">
-              <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="200">
-                <i class="bi bi-envelope flex-shrink-0"></i>
-                <div>
-                  <h3>Email</h3>
-                  <p><a href="mailto:shyam9502772622@gmail.com">shyam9502772622@gmail.com</a></p>
-                </div>
-              </div><!-- End Info Item -->
-
-              <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="300">
-                <i class="bi bi-linkedin flex-shrink-0"></i>
-                <div>
-                  <h3>LinkedIn</h3>
-                  <p><a href="https://www.linkedin.com/in/gunturi-shyam-659855205/" target="_blank" rel="noopener">gunturi-shyam</a></p>
-                </div>
-              </div><!-- End Info Item -->
-
-              <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="400">
-                <i class="bi bi-telephone flex-shrink-0"></i>
-                <div>
-                  <h3>Phone</h3>
-                  <p>+44 7810784745</p>
-                </div>
-              </div><!-- End Info Item -->
-
-              <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="500">
-                <i class="bi bi-geo-alt flex-shrink-0"></i>
-                <div>
-                  <h3>Location</h3>
-                  <p>Middlesbrough, UK</p>
-                </div>
-              </div><!-- End Info Item -->
-            </div>
-          </div>
-
-          <div class="col-lg-7">
-            <form id="contact-form" action="https://formsubmit.co/shyam9502772622@gmail.com" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
-              <!-- Spam trap: real visitors never fill this in -->
-              <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-              <div class="row gy-4">
-
-                <div class="col-md-6">
-                  <label for="name-field" class="pb-2">Your Name</label>
-                  <input type="text" name="name" id="name-field" class="form-control" required>
-                </div>
-
-                <div class="col-md-6">
-                  <label for="email-field" class="pb-2">Your Email</label>
-                  <input type="email" class="form-control" name="email" id="email-field" required>
-                </div>
-
-                <div class="col-md-12">
-                  <label for="subject-field" class="pb-2">Subject</label>
-                  <input type="text" class="form-control" name="subject" id="subject-field" required>
-                </div>
-
-                <div class="col-md-12">
-                  <label for="message-field" class="pb-2">Message</label>
-                  <textarea class="form-control" name="message" rows="8" id="message-field" required></textarea>
-                </div>
-
-                <div class="col-md-12 text-center">
-                  <div class="loading">Sending...</div>
-                  <div class="error-message"></div>
-                  <div class="sent-message">Your message has been sent. Thank you!</div>
-
-                  <button type="submit">Send Message</button>
-                </div>
-
-              </div>
-            </form>
-          </div><!-- End Contact Form -->
-
-        </div>
-
+    <!-- CONTACT -->
+    <section id="contact" class="section contact">
+      <div class="reveal">
+        <p class="eyebrow">Contact</p>
+        <h2>Let’s build something.</h2>
+        <p class="sub">Hiring for a graduate, internship or AI role? Send a message and I’ll reply by email.</p>
+        <ul class="links">
+          <li><a id="mail-link" data-magnetic>✉ Email</a></li>
+          <li><a id="li-link" target="_blank" rel="noopener" data-magnetic>in LinkedIn</a></li>
+          <li><a id="gh-link" target="_blank" rel="noopener" data-magnetic>⌥ GitHub</a></li>
+          <li><a href="assets/cv/Shyam-Gunturi-CV-Data-and-AI.pdf" download data-magnetic>⬇ Data &amp; AI CV</a></li>
+        </ul>
       </div>
-
-    </section><!-- /Contact Section -->
-
+      <form id="contact-form" class="form reveal" novalidate>
+        <label>Your name<input name="name" autocomplete="name"></label>
+        <label>Email<input name="email" type="email" autocomplete="email"></label>
+        <label>Message<textarea name="message" rows="5"></textarea></label>
+        <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn primary" type="submit" data-magnetic>Send message</button>
+        <p class="form-status" id="form-status" role="status"></p>
+      </form>
+    </section>
   </main>
 
-  <footer id="footer" class="footer position-relative">
+  <footer class="foot">© <span id="year"></span> Shyam Gunturi · Designed and built from scratch, no templates · <a href="https://github.com/shyamgunturi/shyam">Source</a></footer>
 
-    <div class="container">
-      <div class="copyright text-center ">
-        <p>© 2026 <strong class="px-1 sitename">Shyam Gunturi</strong></p>
+  <dialog id="case" class="case" aria-labelledby="case-title"></dialog>
+  <dialog id="hire" class="hire" aria-labelledby="hire-title">
+    <button class="close" aria-label="Close" data-close>✕</button>
+    <div class="hire-body">
+      <p class="eyebrow">For recruiters · 30 seconds</p>
+      <h2 id="hire-title">Shyam Gunturi</h2>
+      <dl class="facts">
+        <div><dt>Looking for</dt><dd>Graduate, internship and placement roles in AI, data and full-stack engineering</dd></div>
+        <div><dt>Education</dt><dd>MSc Computer Science with Advanced Practice, Teesside University (Sep 2025 – Sep 2027) · BSc Computer Science, CGPA 7.89/10</dd></div>
+        <div><dt>Based in</dt><dd>Middlesbrough, UK · open to hybrid and relocation within the UK</dd></div>
+        <div><dt>Strongest skills</dt><dd>Python, scikit-learn, TypeScript, Next.js, Supabase, LLM APIs (Gemini), testing and CI</dd></div>
+        <div><dt>Proof</dt><dd>LifeOS (AI productivity app, live) · Estimata (R² 0.85 house-price model with API) · Titanic Survival Lab (AUC 0.871, explainable in-browser ML)</dd></div>
+      </dl>
+      <div class="case-actions">
+        <a class="btn primary" href="assets/cv/Shyam-Gunturi-CV-AI-Engineering.pdf" download>Download CV</a>
+        <a class="btn ghost" href="#contact" data-close>Get in touch</a>
       </div>
     </div>
-
-  </footer>
-
-  <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Preloader -->
-  <div id="preloader"></div>
-
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/typed.js/typed.umd.js"></script>
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-
-  <!-- Main JS File -->
-  <script src="assets/js/main.js"></script>
-  <script src="assets/js/contact.js"></script>
-
+  </dialog>
+  <dialog id="palette" class="palette" aria-label="Command palette">
+    <input id="palette-q" placeholder="Jump to a project, section or action…" autocomplete="off">
+    <ul id="palette-list"></ul>
+    <p class="palette-hint">↑ ↓ to move · Enter to open · Esc to close</p>
+  </dialog>
+  <script type="module" src="src/app.js"></script>
 </body>
-
 </html>

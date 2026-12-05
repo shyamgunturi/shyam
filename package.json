@@ -1,0 +1,8 @@
+{
+  "name": "shyam-portfolio",
+  "version": "3.0.0",
+  "description": "Shyam Gunturi's portfolio: motion-rich, no-build, tested",
+  "type": "module",
+  "scripts": { "test": "node --test tests/*.mjs" },
+  "license": "MIT"
+}

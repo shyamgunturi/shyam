@@ -1,0 +1,53 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import { PROJECTS, PROFILE, TIMELINE } from "../src/data.js";
+import { filterProjects, fuzzyScore, mailtoLink, searchCommands, validateContact } from "../src/logic.js";
+
+test("project filters and search", () => {
+  assert.ok(filterProjects(PROJECTS, "ai").every((p) => p.tags.includes("ai")));
+  assert.deepEqual(filterProjects(PROJECTS, "all", "gemini").map((p) => p.id), ["lifeos"]);
+  assert.deepEqual(filterProjects(PROJECTS, "all", "shunting").map((p) => p.id), ["calc"]);
+  assert.equal(filterProjects(PROJECTS, "all").length, PROJECTS.length);
+});
+
+test("fuzzy command search", () => {
+  assert.ok(fuzzyScore("Estimata", "est") > fuzzyScore("Teammap", "est"));
+  assert.equal(fuzzyScore("Weather", "xyz"), -1);
+  const cmds = [{ label: "Open Estimata" }, { label: "Email Shyam" }, { label: "Download CV (AI)" }];
+  assert.equal(searchCommands(cmds, "cv")[0].label, "Download CV (AI)");
+  assert.equal(searchCommands(cmds, "mail")[0].label, "Email Shyam");
+  assert.equal(searchCommands(cmds, "").length, 3);
+});
+
+test("contact validation and mailto fallback", () => {
+  assert.deepEqual(validateContact({ name: "Asha", email: "asha@company.co.uk", message: "We'd love to talk about a graduate role." }), {});
+  const e = validateContact({ name: "", email: "nope", message: "hi" });
+  assert.deepEqual(Object.keys(e).sort(), ["email", "message", "name"]);
+  const link = mailtoLink("a@b.com", { name: "Asha", email: "asha@x.com", message: "Hello there" });
+  assert.ok(link.startsWith("mailto:a@b.com?subject=Portfolio%20enquiry%20from%20Asha&body="));
+});
+
+test("data integrity: every project links somewhere real and every screenshot exists", () => {
+  const ids = new Set();
+  for (const p of PROJECTS) {
+    assert.ok(!ids.has(p.id), `duplicate ${p.id}`); ids.add(p.id);
+    assert.match(p.repo, /^https:\/\/github\.com\/shyamgunturi\//);
+    assert.match(p.live, /^https:\/\//);
+    if (p.shot) assert.ok(existsSync(new URL(`../assets/shots/${p.shot}.jpg`, import.meta.url)), p.shot);
+  }
+  assert.ok(existsSync(new URL("../assets/photo.jpg", import.meta.url)));
+  assert.match(PROFILE.email, /@/);
+  assert.ok(TIMELINE.length >= 4);
+});
+
+import { motionCentroid, toGrey } from "../src/mocap.js";
+test("motion capture: centroid of changed pixels", () => {
+  const w = 8, h = 6, prev = new Uint8ClampedArray(w * h), curr = new Uint8ClampedArray(w * h);
+  assert.equal(motionCentroid(prev, curr, w, h).x, null); // no motion
+  for (const [x, y] of [[6, 1], [7, 1], [6, 2], [7, 2], [6, 0], [7, 0]]) curr[y * w + x] = 200; // movement top-right
+  const m = motionCentroid(prev, curr, w, h);
+  assert.ok(m.x > 0.8 && m.y < 0.3, JSON.stringify(m));
+  assert.ok(Math.abs(m.energy - 6 / 48) < 1e-9);
+  assert.deepEqual([...toGrey(new Uint8ClampedArray([255, 255, 255, 255, 0, 0, 0, 255]), new Uint8ClampedArray(2))], [255, 0]);
+});
