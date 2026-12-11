@@ -64,7 +64,7 @@ function openCase(id) {
       <h2 id="case-title">${esc(p.name)}</h2><p class="sub">${esc(p.tagline)}</p>
       <ul>${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
       <div class="chips">${p.stack.map((s) => `<span>${esc(s)}</span>`).join("")}</div>
-      <div class="case-actions"><a class="btn primary" href="${p.live}" target="_blank" rel="noopener">Open live ↗</a><a class="btn ghost" href="${p.repo}" target="_blank" rel="noopener">View code</a></div></div>`;
+      <div class="case-actions"><a class="btn primary" href="${p.live}" target="_blank" rel="noopener">${p.liveLabel || "Open live"} ↗</a><a class="btn ghost" href="${p.repo}" target="_blank" rel="noopener">View code</a></div></div>`;
   if (p.id === "lifeos") d.querySelector(".thumb").innerHTML = novaHTML();
   d.showModal();
 }

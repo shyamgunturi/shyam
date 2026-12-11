@@ -22,6 +22,16 @@ export const PROJECTS = [
     live: "https://lifeos-omega-sable.vercel.app", repo: "https://github.com/shyamgunturi/lifeos", shot: null, accent: "#3b6cff",
   },
   {
+    id: "foresee", name: "Foresee", tagline: "AI agent safety sandbox for databases", tags: ["ai", "data"], featured: true,
+    stack: ["Python", "PostgreSQL", "Docker", "LLM tool calling", "pytest"],
+    points: [
+      "An LLM agent tries a database job in several isolated Postgres copies; deterministic checks, not AI, measure what each attempt destroyed.",
+      "Only a verified-safe attempt is replayed on the live database, inside a locked transaction that rolls back if the result differs.",
+      "First real test with Gemini: 1 attempt, no protected data lost. 31 automated tests on real PostgreSQL in CI; open source.",
+    ],
+    live: "https://github.com/shyamgunturi/foresee/blob/main/docs/foresee-explainer.mp4", liveLabel: "Watch explainer", repo: "https://github.com/shyamgunturi/foresee", shot: "foresee", accent: "#38f2ff",
+  },
+  {
     id: "estimata", name: "Estimata", tagline: "House-price prediction, end to end", tags: ["ai", "data", "fullstack"], featured: true,
     stack: ["Python", "scikit-learn", "Flask", "Vercel"],
     points: [
@@ -116,9 +126,9 @@ export const TIMELINE = [
 ];
 
 export const SKILLS = {
-  "AI & data": ["Python", "scikit-learn", "pandas", "NumPy", "Gemini API", "Prompt design", "RAG basics", "SQL"],
+  "AI & data": ["Python", "scikit-learn", "pandas", "NumPy", "Gemini API", "LLM agents & tool calling", "Prompt design", "RAG basics", "SQL"],
   "Full-stack": ["TypeScript", "JavaScript", "Next.js", "React", "Node.js", "Express", "Flask", "Supabase", "PostgreSQL"],
-  "Craft": ["Testing (pytest, node:test)", "GitHub Actions CI", "Vercel", "Accessibility (WCAG)", "Figma", "UI/UX"],
+  "Craft": ["Testing (pytest, node:test)", "GitHub Actions CI", "Docker", "Vercel", "Accessibility (WCAG)", "Figma", "UI/UX"],
 };
 
 export const FILTERS = [["all", "All"], ["ai", "AI / ML"], ["data", "Data"], ["fullstack", "Full-stack"], ["frontend", "Frontend"]];
