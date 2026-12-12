@@ -32,6 +32,16 @@ export const PROJECTS = [
     live: "https://github.com/shyamgunturi/foresee/blob/main/docs/foresee-explainer.mp4", liveLabel: "Watch explainer", repo: "https://github.com/shyamgunturi/foresee", shot: "foresee", accent: "#38f2ff",
   },
   {
+    id: "wow", name: "World of Wheels", tagline: "3D vehicle explorer with an AI co-pilot", tags: ["ai", "frontend"], featured: true,
+    stack: ["Three.js", "WebGL", "JavaScript", "Gemini API", "Web Speech API"],
+    points: [
+      "Real-time 3D showroom: spin a glTF concept car 360°, explode it into named parts, X-ray and repaint it; other vehicles are generated in code from lofted geometry.",
+      "Encyclopedia of 119 brands and 3,166 model-year records from open data, with real photos loaded live from Wikimedia Commons and credited per licence.",
+      "AXL, a voice co-pilot on Gemini that uses tool calling to drive the app, plus AI wallpapers generated from your own prompt.",
+    ],
+    live: "https://shyamgunturi.github.io/shyam/world-of-wheels/", repo: "https://github.com/shyamgunturi/shyam/tree/main/world-of-wheels", shot: "wow", accent: "#3be8ff",
+  },
+  {
     id: "estimata", name: "Estimata", tagline: "House-price prediction, end to end", tags: ["ai", "data", "fullstack"], featured: true,
     stack: ["Python", "scikit-learn", "Flask", "Vercel"],
     points: [

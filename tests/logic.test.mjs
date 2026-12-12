@@ -6,7 +6,7 @@ import { filterProjects, fuzzyScore, mailtoLink, searchCommands, validateContact
 
 test("project filters and search", () => {
   assert.ok(filterProjects(PROJECTS, "ai").every((p) => p.tags.includes("ai")));
-  assert.deepEqual(filterProjects(PROJECTS, "all", "gemini").map((p) => p.id), ["lifeos", "foresee"]);
+  assert.deepEqual(filterProjects(PROJECTS, "all", "gemini").map((p) => p.id), ["lifeos", "foresee", "wow"]);
   assert.deepEqual(filterProjects(PROJECTS, "all", "shunting").map((p) => p.id), ["calc"]);
   assert.equal(filterProjects(PROJECTS, "all").length, PROJECTS.length);
 });
