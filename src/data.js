@@ -30,7 +30,7 @@ export const PROJECTS = [
       "Gemini's first real attempt spotted trap customers such as \"Testbourne School\" and deleted only the 3 staff test accounts.",
       "31 automated tests run against real PostgreSQL in CI on every push.",
     ],
-    live: "https://github.com/shyamgunturi/foresee/blob/main/docs/foresee-explainer.mp4", liveLabel: "Watch 1-min explainer", repo: "https://github.com/shyamgunturi/foresee", shot: "foresee", accent: "#38f2ff",
+    live: "https://shyamgunturi.github.io/shyam/2090/foresee/", liveLabel: "Try it in 3D", repo: "https://github.com/shyamgunturi/foresee", shot: "foresee", accent: "#38f2ff",
   },
   {
     id: "lifeos", name: "LifeOS", tagline: "AI productivity app with Nova, a voice assistant on Gemini", tags: ["ai", "fullstack"], featured: true,
