@@ -6,7 +6,7 @@ import { filterProjects, fuzzyScore, mailtoLink, searchCommands, validateContact
 
 test("project filters and search", () => {
   assert.ok(filterProjects(PROJECTS, "ai").every((p) => p.tags.includes("ai")));
-  assert.deepEqual(filterProjects(PROJECTS, "all", "gemini").map((p) => p.id), ["lifeos", "foresee", "wow"]);
+  assert.deepEqual(filterProjects(PROJECTS, "all", "gemini").map((p) => p.id), ["foresee", "lifeos", "wow"]);
   assert.deepEqual(filterProjects(PROJECTS, "all", "shunting").map((p) => p.id), ["calc"]);
   assert.equal(filterProjects(PROJECTS, "all").length, PROJECTS.length);
 });
@@ -39,6 +39,24 @@ test("data integrity: every project links somewhere real and every screenshot ex
   assert.ok(existsSync(new URL("../assets/photo.jpg", import.meta.url)));
   assert.match(PROFILE.email, /@/);
   assert.ok(TIMELINE.length >= 4);
+});
+
+test("every case study answers what a recruiter checks", () => {
+  for (const p of PROJECTS) {
+    assert.ok(p.problem && p.problem.length > 20, `${p.id}: problem`);
+    assert.ok(p.role, `${p.id}: role`);
+    assert.ok(p.points.length >= 2, `${p.id}: what I built`);
+    assert.ok(p.results?.length >= 1, `${p.id}: results`);
+    assert.ok(p.metric && p.metric.length <= 32, `${p.id}: headline metric`);
+  }
+});
+
+test("GitHub Pages links use the repo's exact name (Pages paths are case-sensitive)", () => {
+  for (const p of PROJECTS) {
+    const m = p.live.match(/^https:\/\/shyamgunturi\.github\.io\/([^/]+)\//);
+    if (!m || m[1] === "shyam") continue;
+    assert.equal(m[1], p.repo.split("/").pop(), `${p.id}: live link must match repo name exactly`);
+  }
 });
 
 import { motionCentroid, toGrey } from "../src/mocap.js";

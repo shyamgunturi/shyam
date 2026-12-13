@@ -23,7 +23,7 @@ My personal site, designed and built from scratch. It replaces the BootstrapMade
 - **Interactive terminal**: `whoami`, `projects`, `open titanic`, `skills`, `journey`, `cv`, `hire`, with command history.
 - **Command palette (Ctrl/⌘ + K)**: fuzzy search across projects, sections, CVs and actions.
 - **Live from GitHub**: public repo count and latest pushes from the GitHub API.
-- **Case-study pop-ups** for every project, each with verified numbers and live and code links.
+- **Recruiter-ready case studies** for every project: the problem, what I built, measured results, my role and the tech, with live and code links. A test checks that every project has all of them, and that GitHub Pages links match the repo name exactly.
 - **Working contact form**: messages are relayed to my inbox through FormSubmit, with honeypot spam protection and a pre-filled email fallback if the service is unreachable.
 
 ![Projects](docs/work.png)

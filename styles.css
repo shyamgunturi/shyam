@@ -148,6 +148,13 @@ dialog[open] { animation: pop .35s cubic-bezier(.2,.8,.2,1.1); }
 .case ul { padding-left: 20px; color: var(--muted); }
 .case li { margin-bottom: 8px; }
 .case-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.case-actions.top { margin: 14px 0 6px; }
+.case h3 { margin: 22px 0 6px; font-family: var(--mono); font-size: 0.8rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--ice); }
+.case-body > p:not(.eyebrow):not(.sub):not(.metric) { margin: 0; color: var(--muted); }
+.case ul.results li::marker { content: "✓  "; color: var(--accent); }
+.card .metric, .metric { margin: 0; justify-self: start; font-family: var(--mono); font-size: 0.8rem; color: var(--text) !important; border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--line)); background: color-mix(in srgb, var(--accent) 14%, transparent); border-radius: 999px; padding: 3px 11px; display: inline-block; }
+.case .metric { margin-top: 10px; }
+.card .more { font-size: 0.8rem; color: color-mix(in srgb, var(--accent) 70%, var(--text)); opacity: .85; }
 .close { position: absolute; top: 14px; right: 14px; z-index: 5; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: rgba(7,8,12,.7); color: var(--text); cursor: pointer; font-size: 1rem; }
 .palette { max-width: 560px; margin-top: 12vh; }
 .palette input { width: 100%; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 18px 20px; color: var(--text); font: inherit; font-size: 1.05rem; outline: none; }

@@ -4,7 +4,7 @@ export function filterProjects(projects, tag = "all", q = "") {
   const n = q.trim().toLowerCase();
   return projects.filter((p) =>
     (tag === "all" || p.tags.includes(tag)) &&
-    (!n || [p.name, p.tagline, ...p.stack, ...p.points].some((s) => s.toLowerCase().includes(n))));
+    (!n || [p.name, p.tagline, p.problem ?? "", ...p.stack, ...p.points, ...(p.results ?? [])].some((s) => s.toLowerCase().includes(n))));
 }
 
 /** Fuzzy score: every query character must appear in order. Higher is better; -1 means no match. */

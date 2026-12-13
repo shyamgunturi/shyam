@@ -13,6 +13,7 @@ const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 /* ---------- content ---------- */
 $("summary").textContent = PROFILE.summary;
 $("year").textContent = new Date().getFullYear();
+$("stat-projects").dataset.count = PROJECTS.length;
 $("mail-link").href = `mailto:${PROFILE.email}`;
 $("li-link").href = PROFILE.linkedin;
 $("gh-link").href = PROFILE.github;
@@ -31,7 +32,7 @@ $("grid").innerHTML = PROJECTS.map((p, i) => `
   <button class="card reveal ${i === 0 ? "featured" : ""}" data-id="${p.id}" style="--accent:${p.accent};--d:${(i % 3) * 0.08}s" data-tilt-card>
     <span class="glare"></span>
     <div class="thumb">${thumb(p)}</div>
-    <div class="card-body"><h3><i></i>${esc(p.name)}</h3><p>${esc(p.tagline)}</p><div class="chips">${p.stack.map((s) => `<span>${esc(s)}</span>`).join("")}</div></div>
+    <div class="card-body"><h3><i></i>${esc(p.name)}</h3><p>${esc(p.tagline)}</p>${p.metric ? `<p class="metric">${esc(p.metric)}</p>` : ""}<div class="chips">${p.stack.map((s) => `<span>${esc(s)}</span>`).join("")}</div><span class="more">Problem, build and results →</span></div>
   </button>`).join("");
 
 function applyFilter() {
@@ -62,10 +63,14 @@ function openCase(id) {
     <div class="thumb">${thumb(p)}</div>
     <div class="case-body"><p class="eyebrow">${p.tags.map((t) => FILTERS.find(([k]) => k === t)[1]).join(" · ")}</p>
       <h2 id="case-title">${esc(p.name)}</h2><p class="sub">${esc(p.tagline)}</p>
-      <ul>${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-      <div class="chips">${p.stack.map((s) => `<span>${esc(s)}</span>`).join("")}</div>
-      <div class="case-actions"><a class="btn primary" href="${p.live}" target="_blank" rel="noopener">${p.liveLabel || "Open live"} ↗</a><a class="btn ghost" href="${p.repo}" target="_blank" rel="noopener">View code</a></div></div>`;
-  if (p.id === "lifeos") d.querySelector(".thumb").innerHTML = novaHTML();
+      ${p.metric ? `<p class="metric">${esc(p.metric)}</p>` : ""}
+      <div class="case-actions top"><a class="btn primary" href="${p.live}" target="_blank" rel="noopener">${esc(p.liveLabel || "Open live")} ↗</a><a class="btn ghost" href="${p.repo}" target="_blank" rel="noopener">View code</a></div>
+      ${p.problem ? `<h3>The problem</h3><p>${esc(p.problem)}</p>` : ""}
+      <h3>What I built</h3><ul>${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+      ${p.results?.length ? `<h3>Results</h3><ul class="results">${p.results.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+      ${p.role ? `<h3>My role</h3><p>${esc(p.role)}</p>` : ""}
+      <h3>Tech</h3><div class="chips">${p.stack.map((s) => `<span>${esc(s)}</span>`).join("")}</div>
+      </div>`;
   d.showModal();
 }
 $("grid").addEventListener("click", (e) => {
@@ -356,13 +361,6 @@ document.querySelectorAll(".section h2").forEach((h) => {
   io.observe(h);
 });
 
-/* ---------- LifeOS "Nova" visual ---------- */
-function novaHTML() {
-  return `<div class="nova"><div class="label">LifeOS<small>Nova voice assistant · Gemini</small></div><span class="halo"></span><span class="halo"></span><span class="halo"></span><div class="orb"></div>
-    <div class="bubble">“Add £12 lunch to expenses”</div><div class="bubble l">✓ Added to Food · £12.00</div>
-    <div class="wave">${Array.from({ length: 18 }, (_, i) => `<i style="--i:${i}"></i>`).join("")}</div></div>`;
-}
-document.querySelector('.card[data-id="lifeos"] .thumb').innerHTML = novaHTML();
 
 /* ---------- recruiter view ---------- */
 $("open-hire").addEventListener("click", () => $("hire").showModal());
