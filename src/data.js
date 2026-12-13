@@ -7,7 +7,7 @@ export const PROFILE = {
   github: "https://github.com/shyamgunturi",
   linkedin: "https://www.linkedin.com/in/gunturi-shyam-659855205",
   summary:
-    "MSc Computer Science (Advanced Practice) student at Teesside University, graduating September 2027. I build and ship working products end to end: AI features on real data, tested logic, accessible interfaces, and deployments people can actually open.",
+    "MSc Computer Science (Advanced Practice) student at Teesside University, finishing in May 2027. I build and ship working products end to end: AI features on real data, tested logic, accessible interfaces, and deployments people can actually open.",
 };
 
 export const PROJECTS = [
@@ -128,7 +128,7 @@ export const PROJECTS = [
 ];
 
 export const TIMELINE = [
-  { when: "Sep 2025 – Sep 2027", what: "MSc Computer Science with Advanced Practice", where: "Teesside University, Middlesbrough", note: "Elected Computer Science Course Representative." },
+  { when: "Sep 2025 – May 2027", what: "MSc Computer Science with Advanced Practice", where: "Teesside University, Middlesbrough", note: "Elected Computer Science Course Representative." },
   { when: "2025 – 2026", what: "Community Connect (team of 5)", where: "University group project", note: "Led backend integration for a location-based community events platform on Express and SQLite, deployed on Render." },
   { when: "Feb – Aug 2024", what: "UI/UX Design training", where: "Tech Mahindra Smart Academy", note: "User research, wireframing, prototyping and usability testing in Figma." },
   { when: "Oct – Dec 2022", what: "Data Analyst", where: "SportsPlus Software Technologies", note: "Data cleaning, reporting and analysis." },
