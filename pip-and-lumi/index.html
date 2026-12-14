@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pip & Lumi: a rooftop garden</title>
+<meta name="description" content="An original interactive story by Shyam Gunturi. Pip, a small gardening robot, and Lumi, a sun-catching drone, bring a grey city back to life one flower at a time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700&display=swap">
+<style>
+  :root { color-scheme: dark; --ink: #fff7ec; --mute: #f3d9c2; --pip: #7fd6b0; --lumi: #ffc34d; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1b2238; color: var(--ink); font: 16px/1.5 Nunito, system-ui, sans-serif; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: pointer; }
+  button { font: 600 1rem Fredoka, sans-serif; color: inherit; min-height: 44px; border-radius: 999px; border: 2px solid #ffffff40; background: #1b223899; padding: 8px 18px; cursor: pointer; }
+  button:focus-visible { outline: 3px solid var(--lumi); outline-offset: 2px; }
+  .top { position: fixed; top: 14px; left: 16px; right: 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; pointer-events: none; }
+  .top > * { pointer-events: auto; }
+  .title { font: 700 1.25rem Fredoka, sans-serif; letter-spacing: .01em; text-shadow: 0 2px 10px #0006; }
+  .title span { color: var(--lumi); }
+  .count { font: 600 .95rem Fredoka, sans-serif; background: #1b223899; border-radius: 999px; padding: 6px 14px; }
+  .tools { display: flex; gap: 8px; }
+  .tools button { min-width: 44px; padding: 6px 12px; }
+  .intro { position: fixed; inset: 0; display: grid; place-items: center; padding: 20px; background: radial-gradient(circle at 50% 40%, #2b335199, #111628ee); z-index: 5; }
+  .card { max-width: 460px; text-align: center; }
+  .card h1 { font: 700 clamp(40px, 9vw, 64px)/1 Fredoka, sans-serif; margin: 0 0 14px; }
+  .card h1 .p { color: var(--pip); } .card h1 .l { color: var(--lumi); }
+  .card p { color: var(--mute); margin: 0 0 12px; }
+  .meet { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0 22px; text-align: left; }
+  .meet div { background: #ffffff10; border-radius: 16px; padding: 12px 14px; font-size: .92rem; color: var(--mute); }
+  .meet b { display: block; font: 600 1.1rem Fredoka, sans-serif; }
+  .meet .a b { color: var(--pip); } .meet .b b { color: var(--lumi); }
+  .go { background: var(--lumi); color: #3a2400; border-color: var(--lumi); font-size: 1.15rem; padding: 10px 30px; }
+  .credit { font-size: .78rem; color: #f3d9c2aa; margin-top: 16px !important; }
+  .end { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); text-align: center; font: 600 1.15rem Fredoka, sans-serif; background: #1b2238cc; padding: 12px 20px; border-radius: 18px; max-width: 90vw; z-index: 4; }
+  .end button { margin-top: 8px; font-size: .95rem; }
+  [hidden] { display: none !important; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="A rooftop at dusk. Tap the roof to plant a seed."></canvas>
+<div class="top">
+  <div class="title"><span style="color:var(--pip)">Pip</span> &amp; <span>Lumi</span></div>
+  <div class="tools"><span class="count" id="count">0 / 12 flowers</span><button id="snd" aria-pressed="true" aria-label="Sound">♪</button></div>
+</div>
+<p class="sr" id="live" aria-live="polite"></p>
+
+<div class="intro" id="intro">
+  <div class="card">
+    <h1><span class="p">Pip</span> &amp; <span class="l">Lumi</span></h1>
+    <p>The city forgot what green looks like. Two small robots haven't.</p>
+    <div class="meet">
+      <div class="a"><b>Pip</b>A pocket-sized gardening robot. Slow, stubborn, and never without a seed. The leaf on his antenna is the first thing he ever grew.</div>
+      <div class="b"><b>Lumi</b>A kite-shaped drone that drinks the last of the sunset and pours it into whatever Pip plants. Fast, curious, a bit of a show-off.</div>
+    </div>
+    <p>Tap anywhere on the rooftop to plant a seed. Grow twelve flowers and see what the city does.</p>
+    <button class="go" id="go">Begin</button>
+    <p class="credit">An original story and characters by Shyam Gunturi.</p>
+  </div>
+</div>
+<div class="end" id="end" hidden><div>The city remembers green. 🌱</div><button id="again">Plant a new garden</button></div>
+
+<script>
+(() => {
+  const cv = document.getElementById('c'), g = cv.getContext('2d');
+  const $ = (id) => document.getElementById(id);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const GOAL = 12, PETALS = ['#ff8fab', '#ffd166', '#9b8cff', '#ff9f68', '#7ee0ff', '#f7a8ff'];
+  let W, H, D, S = 1, roof, t = 0, last = 0, started = false, sound = true;
+
+  /* ---------- tiny sounds ---------- */
+  let ac = null;
+  const beep = (f, dur = 0.12, type = 'sine', vol = 0.06, slide = 0) => { if (!sound) return; try {
+    ac ??= new (window.AudioContext || window.webkitAudioContext)(); const o = ac.createOscillator(), v = ac.createGain(), n = ac.currentTime;
+    o.type = type; o.frequency.setValueAtTime(f, n); if (slide) o.frequency.exponentialRampToValueAtTime(f * slide, n + dur);
+    v.gain.setValueAtTime(vol, n); v.gain.exponentialRampToValueAtTime(0.0001, n + dur); o.connect(v).connect(ac.destination); o.start(n); o.stop(n + dur); } catch (e) { /* no audio */ } };
+  const chirp = () => { beep(880, 0.08, 'square', 0.03); setTimeout(() => beep(1320, 0.1, 'square', 0.03), 90); };
+  const shimmer = () => [0, 70, 140, 210].forEach((d, i) => setTimeout(() => beep(1046 * [1, 1.25, 1.5, 2][i], 0.35, 'sine', 0.035), d));
+
+  /* ---------- the city ---------- */
+  let towers = [], stars = [];
+  function layout() {
+    D = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * D; cv.height = H * D; g.setTransform(D, 0, 0, D, 0, 0);
+    roof = H * 0.74; S = Math.max(1, Math.min(1.7, Math.min(W, H) / 470));
+    let rnd = mulberry(7); towers = []; let x = -20;
+    while (x < W + 40) { const w = 40 + rnd() * 70, h = H * (0.18 + rnd() * 0.32), far = rnd() < 0.5; const wins = [];
+      for (let yy = 12; yy < h - 14; yy += 16) for (let xx = 8; xx < w - 10; xx += 13) if (rnd() < 0.7) wins.push([xx, yy, rnd()]);
+      towers.push({ x, w, h, far, wins }); x += w * (0.6 + rnd() * 0.5); }
+    towers.sort((a, b) => b.far - a.far);
+    stars = [...Array(90)].map(() => [rnd() * W, rnd() * H * 0.55, rnd()]);
+    pip.y = roof; if (!started) { pip.x = W * 0.3; lumi.x = W * 0.7; lumi.y = H * 0.3; }
+  }
+  function mulberry(a) { return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let r = Math.imul(a ^ (a >>> 15), 1 | a); r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r; return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }
+
+  /* ---------- characters ---------- */
+  const pip = { x: 0, y: 0, tx: null, face: 1, walk: 0, kneel: 0, mood: 'calm', say: '', sayT: 0 };
+  const lumi = { x: 0, y: 0, tx: 0, ty: 0, glow: 0, beam: null, say: '', sayT: 0 };
+  const jobs = [], flowers = [], sparks = [];
+  const lit = () => flowers.filter((f) => f.stage >= 2).length;
+
+  function speak(who, text) { who.say = text; who.sayT = t + 2.2; $('live').textContent = (who === pip ? 'Pip: ' : 'Lumi: ') + text; }
+
+  /* ---------- input: tap the roof to plant ---------- */
+  cv.addEventListener('pointerdown', (e) => {
+    if (!started) return;
+    const x = Math.max(30, Math.min(W - 30, e.clientX)), y = e.clientY;
+    if (y < roof - 40) { lumi.tx = e.clientX; lumi.ty = Math.min(roof - 120, y); speak(lumi, ['Wheee!', 'Over here?', 'Look at me!'][Math.floor(Math.random() * 3)]); beep(660, 0.2, 'sine', 0.04, 1.6); return; }
+    if (flowers.length + jobs.length >= 24) { speak(pip, 'Roof is full!'); return; }
+    if ([...flowers, ...jobs].some((f) => Math.abs(f.x - x) < 26 * S)) { speak(pip, 'Taken. Try another spot.'); return; }
+    jobs.push({ x }); chirp(); if (jobs.length === 1 && pip.tx == null) next();
+  });
+  function next() { const j = jobs[0]; if (!j) { pip.tx = null; return; } pip.tx = j.x; pip.face = j.x > pip.x ? 1 : -1; if (Math.random() < 0.5) speak(pip, ['On my way!', 'Here?', 'Beep boop. Seed!'][Math.floor(Math.random() * 3)]); }
+
+  /* ---------- update ---------- */
+  function update(dt) {
+    // Pip walks to the next job, kneels, plants; then calls Lumi
+    if (pip.tx != null) {
+      const dx = pip.tx - pip.x;
+      if (Math.abs(dx) > 3) { pip.x += Math.sign(dx) * Math.min(Math.abs(dx), dt * (reduce ? 400 : 120 * S)); pip.walk += dt * 10; pip.kneel = Math.max(0, pip.kneel - dt * 3); }
+      else { pip.kneel = Math.min(1, pip.kneel + dt * 2.5);
+        if (pip.kneel >= 1) { const j = jobs.shift(); const f = { x: j.x, stage: 0, grow: 0, col: PETALS[flowers.length % PETALS.length], petals: 5 + (flowers.length % 3), h: 34 + Math.random() * 30, sway: Math.random() * 6 };
+          flowers.push(f); speak(pip, 'Planted!'); beep(330, 0.15, 'triangle', 0.06, 0.7); next(); } }
+    } else pip.kneel = Math.max(0, pip.kneel - dt * 2);
+    // Lumi flies to the newest unlit seed and pours light into it
+    const target = flowers.find((f) => f.stage === 0);
+    if (target) { lumi.tx = target.x; lumi.ty = roof - 140 * S - Math.sin(t * 2) * 8;
+      if (Math.hypot(lumi.x - lumi.tx, lumi.y - lumi.ty) < 14) { lumi.beam = target; target.grow += dt * 0.9; lumi.glow = Math.min(1, lumi.glow + dt * 3);
+        if (target.grow >= 1) { target.stage = 1; lumi.beam = null; if (Math.random() < 0.6) speak(lumi, ['Let there be light!', 'Ta-da!', 'Sunset delivery!', 'Glow, little one.'][Math.floor(Math.random() * 4)]); shimmer();
+          for (let i = 0; i < 18; i++) sparks.push({ x: target.x, y: roof - 20, vx: (Math.random() - 0.5) * 90, vy: -40 - Math.random() * 90, life: 1, c: target.col }); } } }
+    else if (!lumi.beam && lumi.ty === 0) { lumi.tx = W * 0.65; lumi.ty = H * 0.3; }
+    lumi.glow = Math.max(0, lumi.glow - dt * (lumi.beam ? 0 : 1.2));
+    const k = Math.min(1, dt * (reduce ? 10 : 2.4)); lumi.x += (lumi.tx - lumi.x) * k; lumi.y += ((lumi.ty || H * 0.3) - lumi.y) * k;
+    flowers.forEach((f) => { if (f.stage === 1) { f.grow += dt * 0.8; if (f.grow >= 2) { f.stage = 2; count(); } } });
+    sparks.forEach((s) => { s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 60 * dt; s.life -= dt * 0.7; }); for (let i = sparks.length - 1; i >= 0; i--) if (sparks[i].life <= 0) sparks.splice(i, 1);
+    if (!reduce && lit() >= GOAL && Math.random() < dt * 8) sparks.push({ x: Math.random() * W, y: roof - Math.random() * H * 0.5, vx: (Math.random() - 0.5) * 20, vy: -10 - Math.random() * 20, life: 1.4, c: '#fff3a8' });
+  }
+  function count() { const n = lit(); $('count').textContent = `${Math.min(n, GOAL)} / ${GOAL} flowers` + (n > GOAL ? ` (+${n - GOAL})` : '');
+    if (n === GOAL) { $('end').hidden = false; speak(pip, 'Look, Lumi. The windows!'); setTimeout(() => speak(lumi, 'They remembered.'), 2300); [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => beep(f, 0.5, 'sine', 0.05), i * 160)); } }
+
+  /* ---------- drawing ---------- */
+  function draw() {
+    const p = Math.min(1, lit() / GOAL);
+    // sky: dusk that warms as the garden grows
+    const sky = g.createLinearGradient(0, 0, 0, roof);
+    sky.addColorStop(0, mix('#151b33', '#1d2450', p)); sky.addColorStop(0.6, mix('#3a3a5c', '#6b4a7a', p)); sky.addColorStop(1, mix('#8a6f78', '#ff9f7a', p));
+    g.fillStyle = sky; g.fillRect(0, 0, W, roof);
+    stars.forEach(([x, y, s]) => { g.globalAlpha = 0.25 + 0.5 * Math.abs(Math.sin(t * 0.8 + s * 9)); g.fillStyle = '#fff'; g.fillRect(x, y, 1.6, 1.6); }); g.globalAlpha = 1;
+    // sun setting behind the city
+    g.fillStyle = mix('#c98a6e', '#ffcf7a', p); g.beginPath(); g.arc(W * 0.78, roof - H * 0.12, Math.min(W, H) * 0.09, 0, Math.PI * 2); g.fill();
+    // towers; their windows light up with the garden
+    towers.forEach((tw) => { const base = roof - (tw.far ? 0 : -6); g.fillStyle = tw.far ? mix('#3a3f5e', '#4a3f68', p) : mix('#262b45', '#2e2a4e', p); g.fillRect(tw.x, base - tw.h * (tw.far ? 1.1 : 0.8), tw.w, tw.h * (tw.far ? 1.1 : 0.8));
+      tw.wins.forEach(([wx, wy, r]) => { const on = r < p * 1.02 - 0.02; if (tw.far && !on) return; const hh = tw.h * (tw.far ? 1.1 : 0.8); if (wy > hh - 12) return;
+        g.fillStyle = on ? (r < 0.5 ? '#ffd98a' : '#ffe9b8') : '#ffffff10'; g.fillRect(tw.x + wx, base - hh + wy, 7, 9); }); });
+    // the rooftop
+    g.fillStyle = '#3b3346'; g.fillRect(0, roof, W, H - roof); g.fillStyle = '#4a4058'; g.fillRect(0, roof, W, 6);
+    g.fillStyle = '#ffffff0d'; for (let x = 0; x < W; x += 46) g.fillRect(x, roof + 14, 30, 3);
+    g.fillStyle = '#f3d9c2aa'; g.font = '600 13px Fredoka, sans-serif'; g.textAlign = 'center';
+    if (started && !flowers.length && !jobs.length) g.fillText('tap the roof to plant a seed', W / 2, roof + (H - roof) * 0.55);
+    // planned spots
+    jobs.forEach((j) => { g.strokeStyle = '#ffffff66'; g.setLineDash([3, 4]); g.beginPath(); g.ellipse(j.x, roof + 3, 12, 4, 0, 0, Math.PI * 2); g.stroke(); g.setLineDash([]); });
+    // light beam from Lumi
+    if (lumi.beam) { const b = lumi.beam, gr = g.createLinearGradient(0, lumi.y, 0, roof); gr.addColorStop(0, '#ffc34dcc'); gr.addColorStop(1, '#ffc34d10');
+      g.fillStyle = gr; g.beginPath(); g.moveTo(lumi.x - 6, lumi.y + 8); g.lineTo(lumi.x + 6, lumi.y + 8); g.lineTo(b.x + 22, roof); g.lineTo(b.x - 22, roof); g.fill(); }
+    flowers.forEach(drawFlower);
+    drawPip(); drawLumi();
+    sparks.forEach((s) => { g.globalAlpha = Math.max(0, Math.min(1, s.life)); g.fillStyle = s.c; g.beginPath(); g.arc(s.x, s.y, 2.2, 0, Math.PI * 2); g.fill(); }); g.globalAlpha = 1;
+    bubble(pip, pip.x, pip.y - (74 - pip.kneel * 10) * S); bubble(lumi, lumi.x, lumi.y - 34 * S);
+  }
+  function drawFlower(f) {
+    g.save(); g.translate(f.x, roof + 2); g.scale(S, S); g.translate(-f.x, -(roof + 2)); drawFlowerAt(f); g.restore();
+  }
+  function drawFlowerAt(f) {
+    const x = f.x, y = roof + 2, k = f.stage === 0 ? 0 : Math.min(1, f.grow - 0), bloom = f.stage === 2 ? 1 : Math.max(0, f.grow - 1);
+    g.fillStyle = '#5a4630'; g.beginPath(); g.ellipse(x, y, 13, 4.5, 0, 0, Math.PI * 2); g.fill();
+    if (f.stage === 0) { g.fillStyle = '#7fd6b0'; g.beginPath(); g.ellipse(x, y - 4, 2.5, 4 + f.grow * 4, 0, 0, Math.PI * 2); g.fill(); return; }
+    const sw = Math.sin(t * 1.3 + f.sway) * 3 * k, top = y - f.h * k;
+    g.strokeStyle = '#5fbf86'; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + sw * 0.4, y - f.h * k * 0.5, x + sw, top); g.stroke();
+    g.fillStyle = '#6fd394'; g.beginPath(); g.ellipse(x - 7, y - f.h * k * 0.45, 7 * k, 3 * k, -0.5, 0, Math.PI * 2); g.fill();
+    if (bloom > 0) { const r = 9 * bloom; g.fillStyle = f.col;
+      for (let i = 0; i < f.petals; i++) { const a = (i / f.petals) * Math.PI * 2 + t * 0.2; g.beginPath(); g.ellipse(x + sw + Math.cos(a) * r, top + Math.sin(a) * r, r * 0.75, r * 0.45, a, 0, Math.PI * 2); g.fill(); }
+      g.fillStyle = '#fff3c4'; g.beginPath(); g.arc(x + sw, top, r * 0.45, 0, Math.PI * 2); g.fill();
+      if (f.stage === 2) { g.globalAlpha = 0.18 + 0.08 * Math.sin(t * 2 + f.sway); g.fillStyle = f.col; g.beginPath(); g.arc(x + sw, top, r * 2.2, 0, Math.PI * 2); g.fill(); g.globalAlpha = 1; } }
+  }
+  function drawPip() {
+    const x = pip.x, walking = pip.tx != null && Math.abs(pip.tx - pip.x) > 3, bob = walking ? Math.abs(Math.sin(pip.walk)) * 3 : Math.sin(t * 2) * 1;
+    const y = pip.y - bob + pip.kneel * 8, f = pip.face;
+    g.save(); g.translate(x, y); g.scale(S, S);
+    // legs and round feet
+    g.strokeStyle = '#5a6f7a'; g.lineWidth = 4; g.lineCap = 'round';
+    const s1 = walking ? Math.sin(pip.walk) * 6 : 0;
+    [[-8, s1], [8, -s1]].forEach(([lx, sw]) => { g.beginPath(); g.moveTo(lx, -14); g.lineTo(lx + sw, -2 + pip.kneel * -4); g.stroke(); g.fillStyle = '#3e4d57'; g.beginPath(); g.ellipse(lx + sw + 2 * f, 0 - pip.kneel * 4, 7, 3.5, 0, 0, Math.PI * 2); g.fill(); });
+    // watering-can backpack
+    g.fillStyle = '#ff9f68'; roundRect(-f * 26 - 9, -44, 18, 22, 5); g.fill(); g.strokeStyle = '#ff9f68'; g.lineWidth = 3; g.beginPath(); g.moveTo(-f * 26, -44); g.lineTo(-f * 34, -54); g.stroke();
+    // round body, scuffed
+    g.fillStyle = '#7fd6b0'; g.beginPath(); g.ellipse(0, -34, 22, 21, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#6bbf9c'; g.beginPath(); g.ellipse(-6 * f, -24, 6, 3, 0.4, 0, Math.PI * 2); g.fill(); g.beginPath(); g.ellipse(10 * f, -42, 3, 2, 0, 0, Math.PI * 2); g.fill();
+    // one wide visor with a glowing smile line
+    g.fillStyle = '#25313a'; roundRect(-16 + 3 * f, -45, 32, 13, 6.5); g.fill();
+    g.strokeStyle = '#ffe08a'; g.lineWidth = 2.5; g.beginPath();
+    if (pip.say && t < pip.sayT) g.arc(3 * f, -42, 7, 0.2, Math.PI - 0.2); else { const blink = Math.sin(t * 0.9) > 0.985; g.moveTo(-7 + 3 * f, -38.5); g.lineTo(7 + 3 * f, blink ? -38.5 : -38.5); }
+    g.stroke();
+    // little arm holding a seed when kneeling
+    g.strokeStyle = '#5a6f7a'; g.lineWidth = 3.5; g.beginPath(); g.moveTo(16 * f, -30); g.lineTo(24 * f, -20 + pip.kneel * 10); g.stroke();
+    // antenna with his first leaf
+    g.strokeStyle = '#5a6f7a'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, -54); g.quadraticCurveTo(2, -62, 0, -68); g.stroke();
+    g.fillStyle = '#5fbf86'; g.save(); g.translate(0, -68); g.rotate(-0.6 + Math.sin(t * 2.4) * 0.25); g.beginPath(); g.ellipse(6, 0, 7, 3.5, 0, 0, Math.PI * 2); g.fill(); g.restore();
+    g.restore();
+  }
+  function drawLumi() {
+    const x = lumi.x, y = lumi.y + Math.sin(t * 3) * 4, tilt = Math.max(-0.4, Math.min(0.4, (lumi.tx - lumi.x) * 0.004));
+    g.save(); g.translate(x, y); g.scale(S, S); g.rotate(tilt);
+    const glow = g.createRadialGradient(0, 0, 2, 0, 0, 46 + lumi.glow * 30); glow.addColorStop(0, `rgba(255,195,77,${0.35 + lumi.glow * 0.4})`); glow.addColorStop(1, 'rgba(255,195,77,0)');
+    g.fillStyle = glow; g.beginPath(); g.arc(0, 0, 76, 0, Math.PI * 2); g.fill();
+    // kite / manta body with flapping solar wings
+    const flap = Math.sin(t * 7) * 5;
+    g.fillStyle = '#ffc34d'; g.beginPath(); g.moveTo(0, -12); g.quadraticCurveTo(20, -10 - flap, 34, 2 + flap); g.quadraticCurveTo(16, 4, 0, 14); g.quadraticCurveTo(-16, 4, -34, 2 + flap); g.quadraticCurveTo(-20, -10 - flap, 0, -12); g.fill();
+    g.strokeStyle = '#e0912a'; g.lineWidth = 1.2; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(6 * s, -5); g.lineTo(24 * s, 1 + flap * 0.6); g.stroke(); g.beginPath(); g.moveTo(6 * s, 2); g.lineTo(20 * s, 4 + flap * 0.5); g.stroke(); }
+    // her eye: one soft crescent
+    g.strokeStyle = '#fffbe8'; g.lineWidth = 2.4; g.lineCap = 'round'; g.beginPath(); g.arc(0, -1, 5, Math.PI + 0.5, -0.5); g.stroke();
+    // ribbon tail
+    g.strokeStyle = '#ff8f5a'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, 14); for (let i = 1; i <= 6; i++) g.lineTo(Math.sin(t * 5 - i) * 5, 14 + i * 6); g.stroke();
+    g.restore();
+  }
+  function bubble(who, x, y) { if (!who.say || t > who.sayT) return; g.font = '600 14px Fredoka, sans-serif'; const w = g.measureText(who.say).width + 20, bx = Math.max(8, Math.min(W - w - 8, x - w / 2));
+    g.globalAlpha = Math.min(1, (who.sayT - t) * 2); g.fillStyle = '#fff7ec'; roundRect(bx, y - 30, w, 26, 13); g.fill(); g.beginPath(); g.moveTo(x - 5, y - 5); g.lineTo(x + 5, y - 5); g.lineTo(x, y + 3); g.fill();
+    g.fillStyle = who === pip ? '#1f5a43' : '#6a4200'; g.textAlign = 'left'; g.fillText(who.say, bx + 10, y - 12); g.globalAlpha = 1; }
+  function roundRect(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+  function mix(a, b, k) { const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); const A = p(a), B = p(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * k)).join(',')})`; }
+
+  function loop(now) { const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; t += dt; update(dt); draw(); requestAnimationFrame(loop); }
+  addEventListener('resize', layout);
+  $('go').addEventListener('click', () => { started = true; $('intro').hidden = true; speak(pip, 'Hi! Tap the roof, I\'ll plant.'); setTimeout(() => speak(lumi, 'And I\'ll bring the light!'), 1800); chirp(); });
+  $('again').addEventListener('click', () => { flowers.length = 0; jobs.length = 0; sparks.length = 0; pip.tx = null; $('end').hidden = true; count(); speak(pip, 'Again? Again!'); });
+  $('snd').addEventListener('click', () => { sound = !sound; $('snd').setAttribute('aria-pressed', String(sound)); $('snd').textContent = sound ? '♪' : '✕'; });
+  layout(); requestAnimationFrame(loop);
+  window.__pl = { plant: (x) => cv.dispatchEvent(new PointerEvent('pointerdown', { clientX: x, clientY: roof + 20 })), state: () => ({ flowers: flowers.length, lit: lit() }) };
+})();
+</script>
+</body>
+</html>
