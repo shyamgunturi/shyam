@@ -93,10 +93,3 @@ test("hand gesture maths", () => {
   lm[4] = { ...lm[8], x: lm[8].x + 0.01 };
   assert.ok(pinchRatio(lm) < 0.2);
 });
-
-test("2090 versions point at their own project's site", async () => {
-  const { PROJECTS } = await import("../src/data.js");
-  const with2090 = PROJECTS.filter((p) => p.v2090);
-  assert.ok(with2090.length >= 4);
-  for (const p of with2090) assert.match(p.v2090, /\/2090(\/[a-z]+)?\/?$/, p.id);
-});

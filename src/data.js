@@ -30,7 +30,7 @@ export const PROJECTS = [
       "Gemini's first real attempt spotted trap customers such as \"Testbourne School\" and deleted only the 3 staff test accounts.",
       "31 automated tests run against real PostgreSQL in CI on every push.",
     ],
-    live: "https://shyamgunturi.github.io/shyam/2090/foresee/", liveLabel: "Try it in 3D", repo: "https://github.com/shyamgunturi/foresee", shot: "foresee", accent: "#38f2ff",
+    live: "https://github.com/shyamgunturi/foresee/blob/main/docs/foresee-explainer.mp4", liveLabel: "Watch 1-min explainer", repo: "https://github.com/shyamgunturi/foresee", shot: "foresee", accent: "#38f2ff",
   },
   {
     id: "lifeos", name: "LifeOS", tagline: "AI productivity app with Nova, a voice assistant on Gemini", tags: ["ai", "fullstack"], featured: true,
@@ -49,7 +49,7 @@ export const PROJECTS = [
       "Every text colour meets WCAG 2.2 AA contrast; full keyboard use, screen-reader announcements and reduced motion.",
       "Installs on Windows, Mac, Android and iPhone, with an offline screen and no personal data cached on the device.",
     ],
-    v2090: "https://shyamgunturi.github.io/shyam/2090/lifeos/", live: "https://lifeos-omega-sable.vercel.app/demo", liveLabel: "Try the live demo", repo: "https://github.com/shyamgunturi/lifeos", shot: "lifeos", accent: "#3b6cff",
+    live: "https://lifeos-omega-sable.vercel.app/demo", liveLabel: "Try the live demo", repo: "https://github.com/shyamgunturi/lifeos", shot: "lifeos", accent: "#3b6cff",
   },
   {
     id: "estimata", name: "Estimata", tagline: "House-price model with a REST API and honest error bars", tags: ["ai", "data", "fullstack"], featured: true,
@@ -68,7 +68,7 @@ export const PROJECTS = [
       "61% lower error than predicting the average price (baseline RMSE $114,165).",
       "10 pytest tests run in GitHub Actions on every push.",
     ],
-    v2090: "https://house-price-prediction-ten-omega.vercel.app/2090", live: "https://house-price-prediction-ten-omega.vercel.app", liveLabel: "Open the app", repo: "https://github.com/shyamgunturi/House-Price-Prediction", shot: "estimata", accent: "#c4f04d",
+    live: "https://house-price-prediction-ten-omega.vercel.app", liveLabel: "Open the app", repo: "https://github.com/shyamgunturi/House-Price-Prediction", shot: "estimata", accent: "#c4f04d",
   },
   {
     id: "titanic", name: "Titanic Survival Lab", tagline: "Explainable machine learning that runs in the browser", tags: ["ai", "data"], featured: true,
@@ -87,7 +87,7 @@ export const PROJECTS = [
       "A parity test checks the JavaScript model against scikit-learn to 6 decimal places.",
       "10 Python and 5 JavaScript tests run in CI.",
     ],
-    v2090: "https://shyamgunturi.github.io/Exploratory-Data-Analysis-EDA-on-Titanic-Dataset/2090/", live: "https://shyamgunturi.github.io/Exploratory-Data-Analysis-EDA-on-Titanic-Dataset/", liveLabel: "Open the app", repo: "https://github.com/shyamgunturi/Exploratory-Data-Analysis-EDA-on-Titanic-Dataset", shot: "titanic", accent: "#d6a84f",
+    live: "https://shyamgunturi.github.io/Exploratory-Data-Analysis-EDA-on-Titanic-Dataset/", liveLabel: "Open the app", repo: "https://github.com/shyamgunturi/Exploratory-Data-Analysis-EDA-on-Titanic-Dataset", shot: "titanic", accent: "#d6a84f",
   },
   {
     id: "wow", name: "World of Wheels", tagline: "3D vehicle explorer with an AI voice co-pilot", tags: ["ai", "frontend"], featured: true,
@@ -104,7 +104,7 @@ export const PROJECTS = [
       "119 brands and 3,166 model records, all from openly licensed data.",
       "No build step: runs in Chrome or Edge, and the visitor's API key stays in their own browser.",
     ],
-    v2090: "https://shyamgunturi.github.io/shyam/world-of-wheels/2090/", live: "https://shyamgunturi.github.io/shyam/world-of-wheels/", liveLabel: "Open the app", repo: "https://github.com/shyamgunturi/shyam/tree/main/world-of-wheels", shot: "wow", accent: "#3be8ff",
+    live: "https://shyamgunturi.github.io/shyam/world-of-wheels/", liveLabel: "Open the app", repo: "https://github.com/shyamgunturi/shyam/tree/main/world-of-wheels", shot: "wow", accent: "#3be8ff",
   },
   {
     id: "dose", name: "Dose Atlas", tagline: "Global COVID-19 vaccination explorer built on real data", tags: ["data"], featured: true,
@@ -122,7 +122,7 @@ export const PROJECTS = [
       "Shows that on 27 Dec 2023 people in high-income countries were 2.4× as likely to have had a first dose (79.9% vs 32.7%).",
       "Tests check headline figures against the source CSV in CI.",
     ],
-    v2090: "https://shyamgunturi.github.io/cowin-web/2090/", live: "https://shyamgunturi.github.io/cowin-web/", liveLabel: "Open the app", repo: "https://github.com/shyamgunturi/cowin-web", shot: "dose", accent: "#4cc9f0",
+    live: "https://shyamgunturi.github.io/cowin-web/", liveLabel: "Open the app", repo: "https://github.com/shyamgunturi/cowin-web", shot: "dose", accent: "#4cc9f0",
   },
   {
     id: "teammap", name: "Teammap", tagline: "Map and meeting planner for distributed teams", tags: ["frontend"],

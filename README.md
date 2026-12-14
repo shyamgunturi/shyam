@@ -8,11 +8,6 @@ My personal site, designed and built from scratch. It replaces the BootstrapMade
 
 ![Hero](docs/hero.png)
 
-## SHYAM·OS 2090 (preview)
-**Live:** https://shyamgunturi.github.io/shyam/2090/
-
-The same portfolio reimagined as an operating system from 2090: every project orbits a holographic core in a Three.js scene, and **ECHO**, an onboard guide, answers recruiters' questions ("is he available?", "show me the numbers") only from `src/data.js`, so it never invents anything. It has Orbit, Archive, Chrono and Link views, voice input and read-aloud, deep links (`/2090/#foresee`), a reduced-motion mode and an automatic fallback to the Archive when WebGL isn't available. ECHO is covered by `tests/echo.test.mjs`.
-
 ## Motion and interaction
 - **AI hand tracking**: turn it on and Google's **MediaPipe HandLandmarker** tracks 21 points of your hand in real time. A glowing skeleton is drawn over the hero: point to steer the particle network, **pinch** to send a shockwave, and hold an **open palm** to gather the field. Everything runs in the browser (WebAssembly and GPU), video never leaves the device, and it's off until you turn it on.
 - **Motion fallback**: if the model can't load, the page switches to its own motion capture (frames shrunk to 64×48, differenced, and the centroid of change tracked).
