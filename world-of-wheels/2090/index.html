@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>World of Wheels 2090: the Chronoroad</title>
+  <meta name="description" content="Drive down a road through time. Every car model sold in the US since 1992 stands beside it as a bar of light, so you can watch the SUV take over.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter:wght@400;600&display=swap">
+  <link rel="stylesheet" href="road.css">
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  } }
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-label="A road through time, lined with a bar of light for every car model on sale in each year"></canvas>
+  <div id="labels" aria-hidden="true"></div>
+
+  <header class="hud">
+    <div class="brand">WORLD OF WHEELS <span>2090</span></div>
+    <nav class="links"><a href="../">Open the app</a><a href="https://github.com/shyamgunturi/shyam/tree/main/world-of-wheels">Code ↗</a></nav>
+    <div class="year" id="year" aria-live="polite">1992</div>
+    <p class="count"><b id="total">0</b> car models on sale in the US</p>
+    <ul class="types" id="types"></ul>
+  </header>
+
+  <aside class="side" id="side">
+    <form class="find" id="find" role="search" autocomplete="off">
+      <input id="q" placeholder="Find a model: Mustang, Prius, Model 3…" aria-label="Find a model">
+      <ol id="results"></ol>
+    </form>
+    <section id="card" class="card" hidden></section>
+    <section class="axl">
+      <h2><span class="axl-dot"></span>AXL</h2>
+      <p id="axl"></p>
+      <button id="say" aria-pressed="false">🔈 Read it to me</button>
+    </section>
+    <section>
+      <h2>New this year</h2>
+      <p id="new" class="new"></p>
+    </section>
+    <p class="credit">Data: “us-car-models-data” by Abhilash Reddy, CC BY 4.0, as used in the app. It lists the years each model was sold in the US; a model with several body styles is counted once, by the first match in the legend.</p>
+  </aside>
+
+  <div class="drive">
+    <button id="play" aria-label="Drive through time">▶</button>
+    <input type="range" id="slider" min="1992" max="2026" step="0.01" value="1992" aria-label="Year">
+    <div class="zoom"><button data-zoom="in" aria-label="Zoom in">+</button><button data-zoom="out" aria-label="Zoom out">−</button></div>
+  </div>
+
+  <script src="../app/data.js"></script>
+  <script type="module" src="road-app.js"></script>
+</body>
+</html>

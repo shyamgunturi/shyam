@@ -17,6 +17,10 @@ One app for every car, motorbike and bicycle. You can spin a 3D car, take it apa
 |---|---|
 | ![Explore](docs/explore.jpg) | ![Models](docs/models.jpg) |
 
+## World of Wheels 2090: the Chronoroad
+
+**[Drive it](https://shyamgunturi.github.io/shyam/world-of-wheels/2090/)**: a road through time from 1992 to 2026. Every car model sold in the US stands beside the road as a trail of light for the years it was on sale, stacked by body type, so each wall's height is how many such models were on sale that year. Drive forward and watch SUVs grow from about 10% of models to over 40%. AXL comments on each year using only the numbers, and you can search for any model or tap a trail. Code in [`2090/`](2090/), tests in `tests/wheels2090.test.mjs`.
+
 ## Run it
 There's no build step. Open `index.html` in Chrome or Edge, or use the live demo.
 To switch on AXL and AI images, click the gear and paste your own Google AI Studio key. The key stays in your browser's local storage and is sent only to Google. Images need billing turned on in Google AI Studio.

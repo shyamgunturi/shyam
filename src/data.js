@@ -104,7 +104,7 @@ export const PROJECTS = [
       "119 brands and 3,166 model records, all from openly licensed data.",
       "No build step: runs in Chrome or Edge, and the visitor's API key stays in their own browser.",
     ],
-    live: "https://shyamgunturi.github.io/shyam/world-of-wheels/", liveLabel: "Open the app", repo: "https://github.com/shyamgunturi/shyam/tree/main/world-of-wheels", shot: "wow", accent: "#3be8ff",
+    v2090: "https://shyamgunturi.github.io/shyam/world-of-wheels/2090/", live: "https://shyamgunturi.github.io/shyam/world-of-wheels/", liveLabel: "Open the app", repo: "https://github.com/shyamgunturi/shyam/tree/main/world-of-wheels", shot: "wow", accent: "#3be8ff",
   },
   {
     id: "dose", name: "Dose Atlas", tagline: "Global COVID-19 vaccination explorer built on real data", tags: ["data"], featured: true,
