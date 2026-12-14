@@ -103,7 +103,7 @@ function openDossier(id) {
       <p class="kicker">Artifact ${String(i + 1).padStart(2, "0")} / ${PROJECTS.length} · ${p.tags.map((t) => FILTERS.find(([k]) => k === t)[1]).join(" · ")}</p>
       <h2 id="d-title">${esc(p.name)}</h2><p class="d-tag">${esc(p.tagline)}</p>
       <p class="d-metric">${esc(p.metric)}</p>
-      <div class="d-actions"><a class="btn primary" href="${p.live}" target="_blank" rel="noopener">${esc(p.liveLabel || "Open live")} ↗</a><a class="btn" href="${p.repo}" target="_blank" rel="noopener">View code</a></div>
+      <div class="d-actions"><a class="btn primary" href="${p.live}" target="_blank" rel="noopener">${esc(p.liveLabel || "Open live")} ↗</a>${p.v2090 ? `<a class="btn" href="${p.v2090}" target="_blank" rel="noopener">2090 version ↗</a>` : ""}<a class="btn" href="${p.repo}" target="_blank" rel="noopener">View code</a></div>
       <h3>The problem</h3><p class="txt">${esc(p.problem)}</p>
       <h3>What was built</h3><ul>${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
       <h3>Results</h3><ul class="res">${p.results.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>

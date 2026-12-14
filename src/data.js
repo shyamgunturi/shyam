@@ -49,7 +49,7 @@ export const PROJECTS = [
       "Every text colour meets WCAG 2.2 AA contrast; full keyboard use, screen-reader announcements and reduced motion.",
       "Installs on Windows, Mac, Android and iPhone, with an offline screen and no personal data cached on the device.",
     ],
-    live: "https://lifeos-omega-sable.vercel.app/demo", liveLabel: "Try the live demo", repo: "https://github.com/shyamgunturi/lifeos", shot: "lifeos", accent: "#3b6cff",
+    v2090: "https://shyamgunturi.github.io/shyam/2090/lifeos/", live: "https://lifeos-omega-sable.vercel.app/demo", liveLabel: "Try the live demo", repo: "https://github.com/shyamgunturi/lifeos", shot: "lifeos", accent: "#3b6cff",
   },
   {
     id: "estimata", name: "Estimata", tagline: "House-price model with a REST API and honest error bars", tags: ["ai", "data", "fullstack"], featured: true,
@@ -68,7 +68,7 @@ export const PROJECTS = [
       "61% lower error than predicting the average price (baseline RMSE $114,165).",
       "10 pytest tests run in GitHub Actions on every push.",
     ],
-    live: "https://house-price-prediction-ten-omega.vercel.app", liveLabel: "Open the app", repo: "https://github.com/shyamgunturi/House-Price-Prediction", shot: "estimata", accent: "#c4f04d",
+    v2090: "https://house-price-prediction-ten-omega.vercel.app/2090", live: "https://house-price-prediction-ten-omega.vercel.app", liveLabel: "Open the app", repo: "https://github.com/shyamgunturi/House-Price-Prediction", shot: "estimata", accent: "#c4f04d",
   },
   {
     id: "titanic", name: "Titanic Survival Lab", tagline: "Explainable machine learning that runs in the browser", tags: ["ai", "data"], featured: true,
@@ -87,7 +87,7 @@ export const PROJECTS = [
       "A parity test checks the JavaScript model against scikit-learn to 6 decimal places.",
       "10 Python and 5 JavaScript tests run in CI.",
     ],
-    live: "https://shyamgunturi.github.io/Exploratory-Data-Analysis-EDA-on-Titanic-Dataset/", liveLabel: "Open the app", repo: "https://github.com/shyamgunturi/Exploratory-Data-Analysis-EDA-on-Titanic-Dataset", shot: "titanic", accent: "#d6a84f",
+    v2090: "https://shyamgunturi.github.io/Exploratory-Data-Analysis-EDA-on-Titanic-Dataset/2090/", live: "https://shyamgunturi.github.io/Exploratory-Data-Analysis-EDA-on-Titanic-Dataset/", liveLabel: "Open the app", repo: "https://github.com/shyamgunturi/Exploratory-Data-Analysis-EDA-on-Titanic-Dataset", shot: "titanic", accent: "#d6a84f",
   },
   {
     id: "wow", name: "World of Wheels", tagline: "3D vehicle explorer with an AI voice co-pilot", tags: ["ai", "frontend"], featured: true,
@@ -122,7 +122,7 @@ export const PROJECTS = [
       "Shows that on 27 Dec 2023 people in high-income countries were 2.4× as likely to have had a first dose (79.9% vs 32.7%).",
       "Tests check headline figures against the source CSV in CI.",
     ],
-    live: "https://shyamgunturi.github.io/cowin-web/", liveLabel: "Open the app", repo: "https://github.com/shyamgunturi/cowin-web", shot: "dose", accent: "#4cc9f0",
+    v2090: "https://shyamgunturi.github.io/cowin-web/2090/", live: "https://shyamgunturi.github.io/cowin-web/", liveLabel: "Open the app", repo: "https://github.com/shyamgunturi/cowin-web", shot: "dose", accent: "#4cc9f0",
   },
   {
     id: "teammap", name: "Teammap", tagline: "Map and meeting planner for distributed teams", tags: ["frontend"],

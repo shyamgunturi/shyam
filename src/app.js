@@ -64,7 +64,7 @@ function openCase(id) {
     <div class="case-body"><p class="eyebrow">${p.tags.map((t) => FILTERS.find(([k]) => k === t)[1]).join(" · ")}</p>
       <h2 id="case-title">${esc(p.name)}</h2><p class="sub">${esc(p.tagline)}</p>
       ${p.metric ? `<p class="metric">${esc(p.metric)}</p>` : ""}
-      <div class="case-actions top"><a class="btn primary" href="${p.live}" target="_blank" rel="noopener">${esc(p.liveLabel || "Open live")} ↗</a><a class="btn ghost" href="${p.repo}" target="_blank" rel="noopener">View code</a></div>
+      <div class="case-actions top"><a class="btn primary" href="${p.live}" target="_blank" rel="noopener">${esc(p.liveLabel || "Open live")} ↗</a>${p.v2090 ? `<a class="btn ghost" href="${p.v2090}" target="_blank" rel="noopener">2090 version ↗</a>` : ""}<a class="btn ghost" href="${p.repo}" target="_blank" rel="noopener">View code</a></div>
       ${p.problem ? `<h3>The problem</h3><p>${esc(p.problem)}</p>` : ""}
       <h3>What I built</h3><ul>${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
       ${p.results?.length ? `<h3>Results</h3><ul class="results">${p.results.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
