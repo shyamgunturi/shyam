@@ -87,7 +87,7 @@ export const PROJECTS = [
       "A parity test checks the JavaScript model against scikit-learn to 6 decimal places.",
       "10 Python and 5 JavaScript tests run in CI.",
     ],
-    live: "https://shyamgunturi.github.io/Exploratory-Data-Analysis-EDA-on-Titanic-Dataset/", liveLabel: "Open the app", repo: "https://github.com/shyamgunturi/Exploratory-Data-Analysis-EDA-on-Titanic-Dataset", shot: "titanic", accent: "#d6a84f",
+    v2090: "https://shyamgunturi.github.io/Exploratory-Data-Analysis-EDA-on-Titanic-Dataset/2090/", v2090Label: "2090 film version", live: "https://shyamgunturi.github.io/Exploratory-Data-Analysis-EDA-on-Titanic-Dataset/", liveLabel: "Open the app", repo: "https://github.com/shyamgunturi/Exploratory-Data-Analysis-EDA-on-Titanic-Dataset", shot: "titanic", accent: "#d6a84f",
   },
   {
     id: "wow", name: "World of Wheels", tagline: "3D vehicle explorer with an AI voice co-pilot", tags: ["ai", "frontend"], featured: true,

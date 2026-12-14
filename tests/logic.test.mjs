@@ -93,3 +93,9 @@ test("hand gesture maths", () => {
   lm[4] = { ...lm[8], x: lm[8].x + 0.01 };
   assert.ok(pinchRatio(lm) < 0.2);
 });
+
+test("only Titanic links to a 2090 version, on its own site", () => {
+  const with2090 = PROJECTS.filter((p) => p.v2090);
+  assert.deepEqual(with2090.map((p) => p.id), ["titanic"]);
+  assert.match(with2090[0].v2090, /Exploratory-Data-Analysis-EDA-on-Titanic-Dataset\/2090\/$/);
+});
